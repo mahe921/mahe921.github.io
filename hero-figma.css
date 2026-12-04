@@ -1,0 +1,195 @@
+/* Figma 9387:2630. Scoped to the homepage; retain the live coin scene. */
+.hero--figma {
+  --hero-step: clamp(.75px, .06802721vw, 1.2px);
+  --hero-ink: #1b1b1b;
+  min-height: 0;
+  background: #080808;
+  padding-bottom: calc(3.67 * var(--hero-step));
+}
+.hero-artwork { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.hero-artwork {
+  background: #080808 url('./assets/hero-figma/backdrop.webp') center / cover no-repeat;
+}
+.hero-artwork::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('./assets/hero-figma/grain-tile.png') repeat;
+  mix-blend-mode: soft-light;
+  opacity: .4;
+}
+.hero-grid { position: absolute; height: auto; mix-blend-mode: soft-light; }
+.hero-grid--inner { left: 4.649%; top: calc(140.42 * var(--hero-step)); width: 90.702%; }
+.hero-grid--outer { left: 4.031%; top: calc(131.33 * var(--hero-step)); width: 91.939%; }
+.hero--figma .orange-intro { width: 100%; max-width: none; padding: clamp(72px, 9svh, 112px) 24px 0; }
+.hero--figma h1 {
+  display: grid;
+  justify-items: center;
+  row-gap: .075em;
+  font-size: clamp(3.25rem, min(6vw, 8svh), 5.5rem);
+  line-height: 1.04;
+  letter-spacing: -.045em;
+  font-weight: 600;
+}
+.hero--figma .orange-closing { display: contents; font-size: inherit; line-height: inherit; letter-spacing: inherit; }
+/* Match each phrase's natural width in its own typeface. */
+.hero--figma .orange-closing > span:first-child { font-size: .964em; letter-spacing: -.045em; }
+.hero--figma .orange-closing > .font-highlight { font-size: .94em; line-height: inherit; letter-spacing: -.02em; }
+.hero--figma .orange-description { width: 470px; max-width: 100%; margin-top: calc(27.532 * var(--hero-step)); font-size: 16px; line-height: 23.25px; letter-spacing: -.15px; }
+.hero--figma .orange-actions { margin-top: calc(32 * var(--hero-step)); gap: clamp(14px, 2vw, 26px); }
+.hero-work-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+  color: #efe8de;
+  font-size: 14px;
+  text-decoration: underline;
+  text-decoration-color: #9f978b;
+  text-underline-offset: .3em;
+}
+.hero-work-link:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+.hero-work-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.hero--figma .orange-connect {
+  display: block; position: relative; width: 224px; max-width: 100%; height: 52px;
+  padding: 0; min-height: 52px; background: none; border-radius: 10px;
+  user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.cta-surface {
+  position: absolute; inset: 0; display: grid; grid-template-columns: 108fr 172fr;
+  align-items: center; color: #dededb;
+  transition: transform 280ms var(--ease-out), color 280ms ease;
+}
+.cta-ticket { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.cta-word {
+  position: relative; color: #232323; text-align: center; text-transform: uppercase;
+  font-family: 'Geist Mono', monospace; font-size: 16px; font-weight: 500;
+  line-height: 1; letter-spacing: -.5px;
+}
+.cta-word--second { padding-left: 5px; }
+.cta-status-dot {
+  position: absolute; top: 10px; right: 10px; width: 6px; height: 6px;
+  border-radius: 50%; background: #ff9100;
+}
+.cta-status-dot::before {
+  content: ''; position: absolute; inset: -5px; border-radius: inherit;
+  background: #ff910024; opacity: 0; transform: scale(.65);
+  transition: opacity 280ms ease, transform 280ms var(--ease-out);
+}
+.hero--figma .orange-connect:focus-visible { outline: 2px solid #fff5e8; outline-offset: 5px; }
+.orange-connect:focus-visible .cta-status-dot::before { opacity: 1; transform: scale(1); }
+.hero--figma .skill-stage { flex: none; height: calc(368 * var(--hero-step)); min-height: 0; max-height: none; margin-top: calc(28 * var(--hero-step)); }
+.hero--figma .skill-stage::after { height: calc(36.049 * var(--hero-step)); }
+.hero--figma .skill-fallback { display: block; inset: 0; padding: 0; perspective: none; }
+.hero--figma .skill-fallback > img { width: 100%; height: 100%; object-fit: contain; }
+.site-header--hero { height: 72px; }
+.site-header--hero .site-header-actions { top: 14px; }
+.site-header--hero .rating-slot, .site-header--hero .rating-badge { width: calc(283px * var(--badge-scale)); }
+.site-header--hero .rating-badge { width: 283px; border-width: .5px; border-radius: 10px; }
+.site-header--hero .rating-face { width: 277px; left: 2.5px; top: 2.5px; border-width: .5px; }
+.site-header--hero .rating-copy { font-family: 'Stack Sans Headline', sans-serif; font-weight: 400; letter-spacing: 0; }
+.site-header--hero .rating-stars { width: 84px; height: 14px; }
+.site-header--hero .rating-stars img { top: -.97px; }
+.site-header--hero .sound-toggle--header { border-radius: 10px; width: 49px; }
+.site-header--hero .sound-toggle--header .sound-label { display: none; }
+.site-header--hero .menu-toggle::before { border-width: .5px; border-radius: 10px; }
+.site-header--hero .menu-button-face { border-radius: 5px; }
+.sound-enabled-icon { display: none; flex: none; }
+.sound-toggle[aria-pressed="true"] > .sound-enabled-icon { display: block; }
+.sound-toggle[aria-pressed="true"]:has(> .sound-enabled-icon) > svg { display: none; }
+.site-header--hero #coin-motion { margin-top: 8px; font-size: 11px; justify-content: flex-start; padding: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .hero--figma .orange-connect:hover { background: none; }
+  .orange-connect:hover .cta-surface { transform: translateY(-2px); color: #f0efeb; }
+  .orange-connect:hover .cta-status-dot::before { opacity: 1; transform: scale(1); }
+}
+.hero--figma .orange-connect:active .cta-surface { transform: translateY(0) scale(.985); transition-duration: 120ms; }
+
+@media (min-width: 761px) {
+  .hero--figma {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-bottom: 0;
+  }
+  .hero--figma .orange-intro { margin-block: auto; }
+  .hero--figma .skill-stage { height: min(calc(368 * var(--hero-step)), 42svh); }
+  .hero--figma .orange-closing {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: .25em;
+    margin: 0;
+    font-size: min(.84em, 5.7vw);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 1100px) {
+  .hero--figma .orange-description { margin-top: 24px; }
+  .hero--figma .orange-actions { margin-top: 30px; }
+}
+@media (max-width: 760px) {
+  .hero--figma {
+    --base-reveal: clamp(6px, calc(18svh - 100px), 52px);
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-bottom: 0;
+  }
+  .hero--figma .orange-intro {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: calc(72px + clamp(0px, 16svh - 100px, 42px)) 20px 0;
+  }
+  .hero--figma h1 {
+    row-gap: .12em;
+    font-size: min(11.4vw, 3.75rem);
+  }
+  .hero--figma .orange-description { width: auto; max-width: 100%; text-wrap: balance; font-size: 16px; line-height: 1.5; margin-top: clamp(16px, 3svh, 26px); }
+  .hero--figma .orange-actions { flex-direction: column; gap: 2px; margin-top: clamp(16px, 3svh, 28px); }
+  .hero--figma .skill-stage {
+    height: calc(clamp(130px, 29svh, 280px) + var(--base-reveal));
+    padding-bottom: var(--base-reveal);
+    margin-top: 8px;
+    background: linear-gradient(to top, #5d6e7b var(--base-reveal), transparent var(--base-reveal));
+  }
+  .hero--figma .skill-stage canvas { position: absolute; inset: 0; }
+  .hero--figma .skill-fallback { bottom: var(--base-reveal); }
+  .hero--figma .skill-fallback::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 16px;
+    background: linear-gradient(transparent, #5d6e7b);
+  }
+  .hero-grid--inner { top: 180px; width: 900px; max-width: none; left: calc(50% - 450px); }
+  .hero-grid--outer { top: 172px; width: 912px; max-width: none; left: calc(50% - 456px); }
+  .site-header--hero .site-header-actions { top: 14px; }
+  .site-header--hero .sound-toggle--header { width: 44px; }
+  .hero--figma .skill-fallback > img { object-fit: cover; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero--figma .orange-connect .cta-surface { transform: none; transition: none; }
+  .cta-status-dot::before { transform: none; transition: none; }
+}
+
+/* Both layers share one responsive image. The overlay reveals its original colors. */
+.hero--figma .skill-fallback > img { transition-property: none; }
+.hero--figma .coin-poster--silver { filter: grayscale(1); }
+.hero--figma .coin-poster--colour { position: absolute; inset: 0; visibility: hidden; }
+[data-theme="dark"] .coin-poster--colour { visibility: visible; }
+[data-theme="dark"]:not([data-theme-sweep]) .coin-poster--silver { visibility: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (mask-image: radial-gradient(black, transparent)) {
+    .theme-sweep-playing .coin-poster--colour {
+      --sweep-origin-x: calc(var(--sweep-x) - var(--sweep-stage-left, 0px));
+      --sweep-origin-y: calc(var(--sweep-y) - var(--sweep-stage-top, 0px));
+      visibility: visible;
+      mask-image: var(--sweep-mask);
+      mask-repeat: no-repeat;
+      animation: theme-sweep var(--sweep-time) var(--sweep-ease) var(--sweep-direction, normal) both paused;
+    }
+  }
+}

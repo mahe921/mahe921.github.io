@@ -1,0 +1,43 @@
+/* These colors belong to the portfolio frame around the original project artwork. */
+:root { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #181917;
+  --surface: #222320;
+  --ink: #f5f2e9;
+  --muted: #c2c1b8;
+  --line: #43453e;
+  --accent: #f5be79;
+}
+[data-theme="dark"] .project-page {
+  /* The long-form story template defines its own daylight tokens on the body. */
+  --paper: inherit;
+  --ink: inherit;
+  --muted: inherit;
+  --line: inherit;
+}
+[data-theme="dark"] .case-page {
+  background: var(--paper);
+  --case-line: var(--line);
+}
+[data-theme="dark"] .work-card-open,
+[data-theme="dark"] .gallery-next {
+  background: var(--surface);
+  color: var(--ink);
+}
+[data-theme="dark"] .case-copy p,
+[data-theme="dark"] .case-scope-heading p,
+[data-theme="dark"] .case-story details p { color: var(--muted); }
+[data-theme="dark"] .concept-label > span { background: var(--accent); }
+[data-theme="dark"] .project-page a:focus-visible { outline-color: var(--accent); }
+[data-theme="dark"] .skip { color: var(--paper); }
+[data-theme="dark"] ::selection { color: #171914; background: #c7ccbc; }
+
+@media (hover: hover) and (pointer: fine) {
+  [data-theme="dark"] .work-card-link:hover h2,
+  [data-theme="dark"] .work-index-kicker a:hover,
+  [data-theme="dark"] .case-breadcrumb a:hover,
+  [data-theme="dark"] .case-next-heading a:hover,
+  [data-theme="dark"] .case-top-link:hover,
+  [data-theme="dark"] .case-footer a:hover { color: var(--accent); }
+}

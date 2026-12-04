@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1341 371" width="1341" height="371" role="img" aria-labelledby="sani-emblem-title" style="display:block;width:100%;height:auto">
+  <title id="sani-emblem-title">Sani Marketing emblems on grey, black and orange</title>
+  <style>
+    .sani-blade > use { transition: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .sani-emblem, .sani-blade, .sani-helmet, .sani-wrench {
+        animation-duration: 3.2s;
+        animation-iteration-count: infinite;
+        animation-timing-function: linear;
+        animation-play-state: var(--sani-emblem-playback, running);
+      }
+      .sani-emblem {
+        animation-name: sani-emblem-restart;
+        animation-timing-function: ease-in-out;
+      }
+      .sani-blade { animation-name: sani-blade-assemble; }
+      .sani-helmet { animation-name: sani-helmet-reveal; }
+      .sani-wrench { animation-name: sani-wrench-rise; }
+    }
+    /* Original 25 fps assembly through 1.12s, then a hold to 2.72s and a 480ms fade. */
+    @keyframes sani-blade-assemble {
+      0%, 7.5%       { opacity: 0; transform: rotate(58deg); fill: #888; }
+      8.75%          { opacity: 1; transform: rotate(50deg); fill: #959595; }
+      10%            { transform: rotate(40deg); fill: #ababab; }
+      11.25%         { transform: rotate(33deg); fill: #b9b9b9; }
+      12.5%          { transform: rotate(24deg); fill: #ccc; }
+      13.75%         { transform: rotate(19deg); fill: #d7d7d7; }
+      15%            { transform: rotate(14deg); fill: #e1e1e1; }
+      16.25%         { transform: rotate(8deg); fill: #efefef; }
+      17.5%          { transform: rotate(5deg); fill: #f5f5f5; }
+      18.75%         { transform: rotate(1deg); fill: #fdfdfd; }
+      20%, 100%      { opacity: 1; transform: rotate(0deg); fill: white; }
+    }
+    @keyframes sani-helmet-reveal {
+      0%, 15%        { opacity: 0; }
+      16.25%         { opacity: .08; }
+      17.5%          { opacity: .2; }
+      18.75%         { opacity: .38; }
+      21.25%         { opacity: .6; }
+      22.5%          { opacity: .74; }
+      25%            { opacity: .91; }
+      27.5%, 100%    { opacity: 1; }
+    }
+    @keyframes sani-wrench-rise {
+      0%, 26.25%     { opacity: 0; transform: translateY(26px); }
+      27.5%          { opacity: .12; transform: translateY(23px); }
+      28.75%         { opacity: .4; transform: translateY(16px); }
+      30%            { opacity: .59; transform: translateY(10.5px); }
+      31.25%         { opacity: .79; transform: translateY(3.5px); }
+      32.5%          { opacity: .9; transform: translateY(1.75px); }
+      33.75%         { opacity: .98; transform: translateY(0); }
+      35%, 100%      { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes sani-emblem-restart {
+      0%, 85% { opacity: 1; }
+      100%    { opacity: 0; }
+    }
+  </style>
+  <defs>
+    <path id="sani-blade" d="M85.2749 7.62939e-05V18.95H48.5593L14.2125 55.6656L24.8719 66.3249L6.51042e-05 88.828V144.493H14.2125V182.393L53.2968 220.293L65.1405 210.818L85.2749 233.321H140.94V214.371H175.287L214.371 177.656L203.712 167.156L228.584 144.493V88.828H214.371V50.9281L175.287 13.0282L164.628 22.5032L140.94 7.62939e-05H85.2749Z"/>
+    <path id="sani-house" d="M129.919 76.8858V97.379C129.919 111.592 129.326 110.409 139.344 120.123C148.276 127.582 154.791 132.912 157.752 135.28V173.18L132.88 190.585V162.521L114.522 147.124L96.1659 162.521V190.586L71.2938 173.18V135.28C74.2547 132.912 80.7685 127.582 89.701 120.123C99.7183 110.409 99.1268 111.592 99.1268 97.379V76.8858H129.919ZM118.668 190.586H110.377V178.742H118.668V190.586Z"/>
+    <g id="sani-hat" fill-rule="evenodd">
+      <path d="M166.924 104.276C170.523 104.619 173.363 107.673 173.363 111.358V115.31C173.363 117.049 171.94 118.472 170.201 118.472H58.3795C56.6406 118.472 55.2178 117.05 55.2178 115.31V111.358C55.2178 107.673 58.0577 104.619 61.6571 104.276C62.1806 82.2673 73.9763 63.3249 90.9698 54.089C93.5511 52.7768 94.052 53.8616 94.89 56.6497L102.139 82.9205C102.272 83.2749 102.677 83.3085 102.575 82.7249L97.0725 50.1658C96.9275 49.0939 96.713 47.948 97.5144 46.9436C99.7081 44.1944 110.865 43.3358 114.06 43.3358H114.378C117.922 43.3358 128.89 44.2162 131.066 46.9436C131.868 47.948 131.653 49.0937 131.508 50.1658L126.006 82.7249C125.904 83.3085 126.309 83.2749 126.442 82.9205L133.691 56.6497C134.529 53.8616 135.03 52.7768 137.611 54.089C154.605 63.3249 166.4 82.2673 166.924 104.276Z"/>
+      <path fill="var(--shade)" d="M173.362 113.786L173.363 111.356V115.309C173.363 117.048 171.94 118.47 170.201 118.47H58.3795C56.6406 118.47 55.2178 117.048 55.2178 115.309V111.356C55.2178 107.671 58.0577 104.617 61.6571 104.274C62.1806 82.2655 73.9763 63.3231 90.9698 54.0872C92.4854 53.3167 93.284 53.3731 93.8543 54.1151C86.3501 59.9433 80.864 67.5497 77.3964 76.4723C68.0375 100.555 75.2449 114.034 94.8538 113.786H173.362Z"/>
+      <path fill="var(--shade)" d="M123.742 73.9031C121.701 60.477 116.317 52.1108 107.589 48.8045C113.396 48.1082 118.501 48.2203 122.903 49.1414C127.425 50.3213 126.743 52.1833 126.077 56.8406C124.52 68.2156 123.742 73.9031 123.742 73.9031Z"/>
+    </g>
+  </defs>
+  <g style="--ink:#9ea2a3; --shade:#949494">
+    <rect x="0" width="443" height="371" fill="#9ea2a3"/>
+    <g class="sani-emblem" transform="translate(107 69)" fill="var(--ink)">
+      <g transform="translate(114.292 116.6605)" fill="white">
+        <g class="sani-blade"><use href="#sani-blade" x="-114.292" y="-116.6605"/></g>
+      </g>
+      <g class="sani-wrench"><use href="#sani-house"/></g>
+      <g class="sani-helmet"><use href="#sani-hat"/></g>
+    </g>
+  </g>
+  <g style="--ink:#000000; --shade:#292929">
+    <rect x="448" width="444" height="371" fill="#101010"/>
+    <g class="sani-emblem" transform="translate(556 69)" fill="var(--ink)">
+      <g transform="translate(114.292 116.6605)" fill="white">
+        <g class="sani-blade"><use href="#sani-blade" x="-114.292" y="-116.6605"/></g>
+      </g>
+      <g class="sani-wrench"><use href="#sani-house"/></g>
+      <g class="sani-helmet"><use href="#sani-hat"/></g>
+    </g>
+  </g>
+  <g style="--ink:#fe5e00; --shade:#e25502">
+    <rect x="897" width="444" height="371" fill="#fe5e00"/>
+    <g class="sani-emblem" transform="translate(1005 69)" fill="var(--ink)">
+      <g transform="translate(114.292 116.6605)" fill="white">
+        <g class="sani-blade"><use href="#sani-blade" x="-114.292" y="-116.6605"/></g>
+      </g>
+      <g class="sani-wrench"><use href="#sani-house"/></g>
+      <g class="sani-helmet"><use href="#sani-hat"/></g>
+    </g>
+  </g>
+</svg>

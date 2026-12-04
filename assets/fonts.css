@@ -1,0 +1,14 @@
+@font-face {
+  font-family: 'Stack Sans Headline';
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url('./stack-sans-headline.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Dogmade';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./dogmade.ttf') format('truetype');
+}

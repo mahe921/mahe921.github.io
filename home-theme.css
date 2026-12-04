@@ -1,0 +1,104 @@
+/* Only the homepage loads this palette. Project artwork retains its own colours. */
+:root {
+  color-scheme: light;
+  --home-band: #eeece5;
+  --home-field: #faf9f5;
+  --home-field-line: #86857a;
+  --home-hover: #e3e1d8;
+  --home-action: #262722;
+  --home-action-ink: #fffdf7;
+  --home-action-hover: #404239;
+  --home-highlight: #88421d;
+  --home-success: #356042;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #181917;
+  --surface: #222320;
+  --ink: #f5f2e9;
+  --muted: #c2c1b8;
+  --line: #43453e;
+  --accent: #f5be79;
+  --home-band: #20211f;
+  --home-field: #272825;
+  --home-field-line: #717369;
+  --home-hover: #343630;
+  --home-action: #eeeae1;
+  --home-action-ink: #232422;
+  --home-action-hover: #fffaf0;
+  --home-highlight: #f5be79;
+  --home-success: #bed5b4;
+  scrollbar-color: #777a70 var(--paper);
+}
+
+/* Shared reading surfaces and controls. */
+.partnership-process { background: var(--home-band); color: var(--ink); }
+.walkthrough-case, .walkthrough-stages a { color: var(--ink); }
+.walkthrough-panel p { color: var(--muted); }
+.walkthrough-stages { border-color: var(--home-field-line); }
+.walkthrough-panel { border-color: var(--line); }
+.walkthrough-stages a[aria-selected=true], .enquiry-action {
+  color: var(--home-action-ink);
+  background: var(--home-action);
+}
+.home-enquiry { background: var(--home-band); color: var(--ink); }
+.enquiry-intro p, .enquiry-draft label span, .enquiry-note, .enquiry-estimate,
+#enquiry-prompts-title { color: var(--muted); }
+.enquiry-draft input[type=email], .enquiry-draft select, .enquiry-draft textarea {
+  background: var(--home-field);
+  border-color: var(--home-field-line);
+  color: var(--ink);
+  color-scheme: inherit;
+}
+.enquiry-draft textarea::placeholder { color: var(--muted); }
+.enquiry-bottom { border-color: var(--line); }
+.enquiry-prompt { border-color: var(--home-field-line); color: var(--ink); }
+.enquiry-prompt:disabled { border-color: var(--line); color: var(--muted); }
+.enquiry-note[data-state=sent], .enquiry-prompt:disabled > span { color: var(--home-success); }
+.enquiry-prompt > span, .enquiry-note:is([data-state=notice], [data-state=error]),
+.enquiry-prompt-feedback { color: var(--home-highlight); }
+.partnership-process :focus-visible, .home-enquiry :focus-visible { outline-color: var(--home-highlight); }
+@media (hover: hover) {
+  .walkthrough-case:hover, .direct-email:hover, .enquiry-bottom a:hover { color: var(--home-highlight); }
+  .walkthrough-stages a:not([aria-selected=true]):hover, .enquiry-prompt:hover:enabled { background: var(--home-hover); }
+  .enquiry-prompt:hover:enabled { border-color: var(--home-field-line); }
+  .enquiry-action:hover:enabled { background: var(--home-action-hover); }
+  .enquiry-action:disabled:hover { background: var(--home-action); }
+}
+
+/* The client signatures are supplied as monochrome artwork with transparent backgrounds. */
+[data-theme="dark"] .client-section h2, [data-theme="dark"] .client-card summary span { color: var(--muted); }
+[data-theme="dark"] .client-card summary { background: var(--surface); border-color: var(--line); }
+[data-theme="dark"] .client-card summary img { filter: invert(1); }
+[data-theme="dark"] .client-card[open] summary { border-color: var(--home-field-line); }
+[data-theme="dark"] .client-note { background: var(--home-hover); color: var(--ink); }
+[data-theme="dark"] .client-card summary:focus-visible { outline-color: var(--accent); }
+
+[data-theme="dark"] .success-stories {
+  --stories-paper: #1c1d1b;
+  --stories-ink: var(--ink);
+  --stories-muted: var(--muted);
+  --stories-rule: #55574f;
+}
+[data-theme="dark"] .story-index > i::before { background: currentColor; }
+[data-theme="dark"] .story-number { border-color: currentColor; }
+[data-theme="dark"] .story .story-result p { color: var(--muted); }
+[data-theme="dark"] .story-tags li { background: #30322d; color: #d8dacf; }
+[data-theme="dark"] .stories-all-link { border-color: var(--stories-rule); }
+[data-theme="dark"] .story-hover, [data-theme="dark"] .service-preview { background: var(--home-field); }
+
+[data-theme="dark"] .home-services, [data-theme="dark"] .partnership-questions { color: var(--ink); background: var(--paper); }
+[data-theme="dark"] .service-intro p, [data-theme="dark"] .service-description p,
+[data-theme="dark"] .service-example, [data-theme="dark"] .partnership-faq-list p { color: var(--muted); }
+[data-theme="dark"] .service-choice, [data-theme="dark"] .partnership-faq-list,
+[data-theme="dark"] .partnership-faq-list details { border-color: var(--line); }
+[data-theme="dark"] .service-choice[open] > summary::after { color: var(--home-highlight); }
+[data-theme="dark"] .partnership-faq-list summary:focus-visible { outline-color: var(--accent); }
+[data-theme="dark"] .skip { color: var(--paper); }
+[data-theme="dark"] ::selection { background: #c7ccbc; color: #171914; }
+@media (hover: hover) {
+  [data-theme="dark"] .story-details h3 a:hover, [data-theme="dark"] .stories-all-link:hover,
+  [data-theme="dark"] .service-start:hover, [data-theme="dark"] .service-choice summary:hover,
+  [data-theme="dark"] .service-example:hover, [data-theme="dark"] .partnership-faq-list summary:hover { color: var(--home-highlight); }
+}
