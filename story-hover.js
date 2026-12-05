@@ -9,6 +9,9 @@ const galleries = {
 };
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const records = new Map();
+let pointer = null;
+let scrollFrame = 0;
 let active = null;
 let timer;
 let generation = 0;
@@ -48,9 +51,10 @@ function load(record) {
   return record.ready;
 }
 
-async function show(record, event) {
-  if (event.pointerType === 'touch' || !finePointer.matches || document.hidden || active === record) return;
+async function show(record) {
+  if (active === record) return;
   hide();
+  if (!record) return;
   active = record;
   const token = generation;
   await load(record);
@@ -74,18 +78,45 @@ for (const [slug, sources] of Object.entries(galleries)) {
   frame.className = 'story-hover-frame';
   preview.append(frame);
   cover.append(preview);
-  const record = { story, sources, frame, images: [], index: 0 };
-  story.addEventListener('pointerenter', event => show(record, event));
-  story.addEventListener('pointermove', event => show(record, event));
-  story.addEventListener('pointerleave', () => { if (active === record) hide(); });
-  story.addEventListener('pointerdown', hide);
+  records.set(story, { story, sources, frame, images: [], index: 0 });
 }
 
-// No offscreen timers, background animation or stuck galleries after navigation.
-window.addEventListener('scroll', hide, { passive: true });
-window.addEventListener('blur', hide);
-window.addEventListener('pagehide', hide);
-document.addEventListener('visibilitychange', hide);
-document.addEventListener('keydown', hide);
-finePointer.addEventListener('change', hide);
-reducedMotion.addEventListener('change', hide);
+function followPointer(event) {
+  if (event.pointerType === 'touch' || !finePointer.matches || document.hidden) return;
+  pointer = { x: event.clientX, y: event.clientY };
+  show(records.get(event.target.closest?.('.story')) || null);
+}
+
+function reset() {
+  pointer = null;
+  cancelAnimationFrame(scrollFrame);
+  scrollFrame = 0;
+  hide();
+}
+
+document.addEventListener('pointerover', followPointer);
+document.addEventListener('pointermove', followPointer, { passive: true });
+document.addEventListener('wheel', event => {
+  if (finePointer.matches && !document.hidden) pointer = { x: event.clientX, y: event.clientY };
+}, { passive: true });
+document.addEventListener('pointerout', event => { if (!event.relatedTarget) reset(); });
+
+// Scrolling moves the stories beneath a stationary pointer. Keep the current
+// slideshow running until a different row actually reaches that position.
+window.addEventListener('scroll', () => {
+  if (!pointer || scrollFrame) return;
+  scrollFrame = requestAnimationFrame(() => {
+    scrollFrame = 0;
+    const hit = document.elementFromPoint(pointer.x, pointer.y);
+    show(records.get(hit?.closest('.story')) || null);
+  });
+}, { passive: true });
+document.addEventListener('pointerdown', reset);
+window.addEventListener('blur', reset);
+window.addEventListener('pagehide', reset);
+document.addEventListener('visibilitychange', reset);
+document.addEventListener('keydown', event => {
+  if (!['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) reset();
+});
+finePointer.addEventListener('change', reset);
+reducedMotion.addEventListener('change', reset);
