@@ -3,24 +3,27 @@ import { onWorkPage } from './work-lifecycle.js';
 export function mount(signal) {
   const reader = document.querySelector('.sani-reader');
   const nav = reader.querySelector('.sani-notes');
-  const panel = nav.querySelector('.sani-current-note');
   const list = nav.querySelector('.sani-chapter-list');
   const label = list.querySelector('.sani-selected-chapter');
   const compact = matchMedia('(max-width: 960px)');
-  const title = document.createElement('h2');
-  const copy = document.createElement('p');
-  panel.replaceChildren(title, copy);
-  let lastLink;
-
-  function showCurrentNote() {
-    const link = nav.querySelector('[aria-current="location"]') || nav.querySelector('a');
-    if (link === lastLink) return;
-    lastLink = link;
+  const links = [...list.querySelectorAll('a[href^="#"]')];
+  const panels = links.map(link => {
     const caption = document.getElementById(link.hash.slice(1)).querySelector('.sani-caption');
-    label.textContent = link.textContent;
+    const content = caption.cloneNode(true);
+    content.className = 'sani-note-clip';
+    content.querySelector('h2').removeAttribute('id');
+
+    const panel = document.createElement('div');
+    panel.className = 'sani-current-note';
+    panel.setAttribute('aria-hidden', 'true');
+    panel.append(content);
     link.after(panel);
-    title.textContent = caption.querySelector('h2').textContent;
-    copy.textContent = caption.querySelector('p').textContent;
+    return panel;
+  });
+
+  function syncLabel() {
+    const active = nav.querySelector('[aria-current="location"]') || links[0];
+    if (label.textContent !== active.textContent) label.textContent = active.textContent;
   }
 
   function setListLayout() {
@@ -41,14 +44,13 @@ export function mount(signal) {
   }, { signal });
 
   setListLayout();
-  showCurrentNote();
-  panel.hidden = false;
+  syncLabel();
   reader.dataset.enhanced = '';
-  const observer = new MutationObserver(showCurrentNote);
+  const observer = new MutationObserver(syncLabel);
   observer.observe(nav, { subtree: true, attributes: true, attributeFilter: ['aria-current'] });
   signal.addEventListener('abort', () => {
     observer.disconnect();
-    panel.hidden = true;
+    panels.forEach(panel => panel.remove());
     delete reader.dataset.enhanced;
   }, { once: true });
 }

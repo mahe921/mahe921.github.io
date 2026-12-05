@@ -100,7 +100,28 @@ html:has(.sani-reader) { scroll-behavior: auto; }
   background: var(--sani-orange);
 }
 .sani-sidebar :is(a, summary):focus-visible { outline-offset: -2px; }
-.sani-current-note { padding: 0 .5rem 1rem .9rem; }
+/* Adjacent notes keep their place so an interrupted scroll reverses from the visible height. */
+.sani-current-note {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition-property: none;
+}
+.sani-notes a[aria-current="location"] + .sani-current-note {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.sani-note-clip {
+  min-height: 0;
+  overflow: hidden;
+  padding-inline: .9rem .5rem;
+}
+.sani-note-clip p { padding-bottom: 1rem; }
+@media (min-width: 961px) and (prefers-reduced-motion: no-preference) {
+  .sani-current-note {
+    transition: grid-template-rows 250ms cubic-bezier(.22, 1, .36, 1), opacity 150ms ease-in-out;
+  }
+}
 .sani-current-note h2, .sani-caption h2 {
   margin: 0 0 .55rem;
   color: var(--ink);
