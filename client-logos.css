@@ -14,7 +14,7 @@
 .client-card[open] summary { border-color: #9b9b94; }
 .client-card[open] summary span { transform: rotate(45deg); }
 .client-card summary:focus-visible { outline: 2px solid #404039; outline-offset: 3px; }
-/* The open card uses the same footprint as the logo at desktop sizes. */
+/* The open card uses the same footprint as the logo. */
 .client-grid { align-items: start; }
 .client-card[open] summary span {
   z-index: 2; top: 8px; right: 8px; width: 24px; height: 24px;
@@ -38,8 +38,22 @@
   .client-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 600px), (pointer: coarse) {
-  .client-card summary { min-height: 0; height: 100px; }
-  .client-card[open] summary { border-radius: 7px 7px 0 0; }
-  .client-card[open] summary span { color: #474641; }
-  .client-note { position: relative; padding: 15px; border-radius: 0 0 7px 7px; }
+  .client-card summary { height: 11rem; }
+  .client-card[open] summary img { opacity: 0; }
+  .client-note {
+    padding: .75rem;
+    pointer-events: none; /* A second tap reaches the native summary to close it. */
+  }
+  .client-note strong { margin-right: 1.5rem; font-size: 1rem; }
+  .client-note p { margin-top: .3rem; font-size: .875rem; line-height: 1.35; }
+  .client-note a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    margin-top: .25rem;
+    pointer-events: auto;
+  }
+}
+@media (max-width: 360px) {
+  .client-card summary { height: 12.5rem; }
 }
