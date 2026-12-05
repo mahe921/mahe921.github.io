@@ -20,7 +20,8 @@ function show(index) {
     if (i === index) links[i].setAttribute('aria-current', 'true');
     else links[i].removeAttribute('aria-current');
   }
-  position.textContent = (index + 1) + ' of ' + frames.length + ' projects';
+  position.textContent = (index + 1) + ' / ' + frames.length;
+  position.setAttribute('aria-label', 'Project ' + (index + 1) + ' of ' + frames.length);
   upcoming.hidden = index === last;
   upcoming.textContent = index < last ? 'Up next · ' + links[index + 1].textContent.trim() : '';
   previous.disabled = index === 0;

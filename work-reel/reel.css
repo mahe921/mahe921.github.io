@@ -101,16 +101,43 @@
 .is-scroll-led .reel-arrows button { color: #fff; border: 1px solid #ffffff65; border-radius: 50%; }
 .is-scroll-led .reel-arrows button:focus-visible { outline-color: white; }
 .is-scroll-led .reel-arrows button + button { margin-left: 5px; }
-.scroll-hint { display: none; }
-.is-scroll-led .scroll-hint { display: inline; }
+.reel-guide { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.reel-guide span { margin-left: 3px; }
+.reel-status { display: none; }
+.is-scroll-led .reel-controls { justify-content: flex-end; }
 
-/* A single contact sheet sits directly on the cover. */
-.is-scroll-led .reel-strip {
+/* Keep the status and thumbnail strip together as the covers move. */
+.is-scroll-led .reel-navigator {
   position: absolute;
   z-index: 2;
   top: max(12px, env(safe-area-inset-top));
   right: max(var(--reel-gutter), env(safe-area-inset-right));
-  grid-template-columns: repeat(6, 36px);
+  --target: 36px;
+  width: calc(6 * var(--target));
+  color: white;
+}
+.is-scroll-led .reel-navigator::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -18px -10px 6px;
+  background: radial-gradient(ellipse at center, #000b, #0009 52%, transparent 75%);
+  pointer-events: none;
+}
+.is-scroll-led .reel-status {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-inline: 3px;
+  font-size: 12px;
+  line-height: 1.35;
+  text-shadow: 0 1px 3px #000;
+}
+#reel-position { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.reel-next { text-align: right; }
+.is-scroll-led .reel-strip {
+  grid-template-columns: repeat(6, var(--target));
   gap: 0;
   margin: 0;
 }
@@ -159,7 +186,6 @@
   .is-scroll-led .reel-strip a:hover img { outline: 1px solid #fff; }
 }
 @media (pointer: coarse) {
-  .is-scroll-led .reel-strip { grid-template-columns: repeat(6, 44px); }
+  .is-scroll-led .reel-navigator { --target: 44px; }
   .is-scroll-led .reel-strip a { height: 44px; }
 }
-.reel-next:not([hidden]) { display: block; font-size: 13px; margin-top: 2px; }

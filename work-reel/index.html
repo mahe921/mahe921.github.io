@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="../assets/fonts.css?v=4">
   <link rel="stylesheet" href="../styles.css?v=roll1">
   <link rel="stylesheet" href="../navigation.css?v=12">
-  <link rel="stylesheet" href="./reel.css?v=4">
+  <link rel="stylesheet" href="./reel.css?v=5">
   <link rel="stylesheet" href="../work-theme.css">
 </head>
 <body class="reel-page">
@@ -45,7 +45,10 @@
 </header>
 <main id="top">
   <header class="reel-heading">
-    <h1>Project <span class="font-highlight">reel.</span></h1>
+    <div>
+      <h1>Project <span class="font-highlight">reel.</span></h1>
+      <p class="reel-guide">Scroll to explore <span aria-hidden="true">↓</span></p>
+    </div>
     <a class="index-link" href="../work/">Project index <span aria-hidden="true">↗</span></a>
   </header>
   <div class="reel-sequence">
@@ -106,16 +109,18 @@
           </a>
         </article>
       </section>
-      <nav class="reel-strip" aria-label="Choose a project">
-          <a href="#frame-das-trio" aria-current="true"><img src="../assets/stories/das-trio-cover.webp" alt="" loading="lazy"><span>Das Trio</span></a>
-          <a href="#frame-invesmi"><img src="../assets/stories/invesmi-cover.webp" alt="" loading="lazy"><span>InvesMI</span></a>
-          <a href="#frame-ember"><img src="../assets/case-studies/ember/jan-fire-1600.webp" alt="" loading="lazy"><span>EMBER BY TRAUTMANN</span></a>
-          <a href="#frame-starkfeld"><img src="../assets/case-studies/starkfeld/figma-recovery-boots.jpg" alt="" loading="lazy"><span>STARKFELD</span></a>
-          <a href="#frame-izla-yacoub"><img src="../assets/case-studies/izla-yacoub/izla-financial-freedom-banner.webp" alt="" loading="lazy"><span>Izla Yacoub</span></a>
-          <a href="#frame-sani-marketing"><img src="../assets/case-studies/sani-marketing/cover.webp" alt="" loading="lazy"><span>Sani Marketing</span></a>
-      </nav>
+      <div class="reel-navigator">
+        <p class="reel-status"><span id="reel-position" aria-live="polite" aria-atomic="true">1 of 6 projects</span><span class="reel-next" hidden></span></p>
+        <nav class="reel-strip" aria-label="Choose a project">
+            <a href="#frame-das-trio" aria-current="true"><img src="../assets/stories/das-trio-cover.webp" alt="" loading="lazy"><span>Das Trio</span></a>
+            <a href="#frame-invesmi"><img src="../assets/stories/invesmi-cover.webp" alt="" loading="lazy"><span>InvesMI</span></a>
+            <a href="#frame-ember"><img src="../assets/case-studies/ember/jan-fire-1600.webp" alt="" loading="lazy"><span>EMBER BY TRAUTMANN</span></a>
+            <a href="#frame-starkfeld"><img src="../assets/case-studies/starkfeld/figma-recovery-boots.jpg" alt="" loading="lazy"><span>STARKFELD</span></a>
+            <a href="#frame-izla-yacoub"><img src="../assets/case-studies/izla-yacoub/izla-financial-freedom-banner.webp" alt="" loading="lazy"><span>Izla Yacoub</span></a>
+            <a href="#frame-sani-marketing"><img src="../assets/case-studies/sani-marketing/cover.webp" alt="" loading="lazy"><span>Sani Marketing</span></a>
+        </nav>
+      </div>
       <div class="reel-controls">
-        <p><span class="scroll-hint" aria-hidden="true">Scroll ↓ · </span><span id="reel-position" aria-live="polite" aria-atomic="true">1 of 6 projects</span><span class="reel-next" hidden></span></p>
         <div class="reel-arrows" hidden>
           <button type="button" aria-label="Previous project" disabled>←</button>
           <button type="button" aria-label="Next project">→</button>
@@ -127,6 +132,6 @@
 <footer class="reel-footer"><a href="../about/">Mahesh Verma</a><a href="../#contact">Start a project <span aria-hidden="true">↗</span></a></footer>
 <script type="module" src="../app.js?v=16"></script>
 <script type="module" src="../navigation.js?v=3"></script>
-<script type="module" src="./reel.js?v=3"></script>
+<script type="module" src="./reel.js?v=4"></script>
 </body>
 </html>
