@@ -1,5 +1,5 @@
 import './cta-roll.js?v=2';
-import './sound.js?v=11';
+import './sound.js?v=12';
 import { onWorkPage } from './work-lifecycle.js';
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');

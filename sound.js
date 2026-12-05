@@ -63,11 +63,11 @@ function unlock() {
   } catch { return Promise.resolve(false); }
 }
 
-function play(kind, pan = 0) {
+function play(kind, pan = 0, { throttleHover = true } = {}) {
   if (muted || document.hidden || context?.state !== 'running') return;
   const now = performance.now();
   const isHover = kind === 'hover' || kind === 'coin';
-  if (isHover && (now - lastHover < 130 || (lastHover !== -Infinity && now - lastPress < 160))) return;
+  if (isHover && throttleHover && (now - lastHover < 130 || (lastHover !== -Infinity && now - lastPress < 160))) return;
   if (!isHover && now - lastPress < 65) return;
   if (isHover) lastHover = now;
   else { lastPress = now; cancelHover(); }
@@ -120,10 +120,20 @@ function pressKind(control) {
 }
 
 document.addEventListener('pointerover', event => {
-  if (!event.isTrusted || event.pointerType !== 'mouse' || !finePointer.matches) return;
+  if (!event.isTrusted || event.pointerType !== 'mouse' || !(event.target instanceof Element)) return;
+  // The note replaces the logo under the pointer when the card opens.
+  // Treat both faces (including the project link) as a single hover surface.
+  const card = event.target.closest('.client-card');
+  if (card) {
+    if (card.contains(event.relatedTarget) || card.closest('[inert]')) return;
+    cancelHover();
+    play('hover', event.clientX / innerWidth * 2 - 1, { throttleHover: false });
+    return;
+  }
+  if (!finePointer.matches) return;
   // Treat the entire project as one hover target, including its image and copy.
   // Moving between children or cycling preview images must not retrigger a cue.
-  const project = event.target instanceof Element ? event.target.closest('.story, .work-card') : null;
+  const project = event.target.closest('.story, .work-card');
   const control = project?.closest('[inert]') ? null : project || controlFor(event.target);
   if (!control || control.contains(event.relatedTarget)) return;
   cancelHover();
