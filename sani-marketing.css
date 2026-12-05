@@ -46,8 +46,8 @@ html:has(.sani-reader) { scroll-behavior: auto; }
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  column-gap: .75rem;
-  padding-block: .25rem .85rem;
+  column-gap: min(.75rem, 2%);
+  padding-block: .1875rem .4375rem;
 }
 .sani-meta-name {
   display: flex;
@@ -233,7 +233,6 @@ html:has(.sani-reader) { scroll-behavior: auto; }
   .sani-board { display: block; padding: 0 var(--sani-edge) var(--sani-edge); }
   .sani-sidebar { display: contents; }
   .sani-mobile-back { display: inline-flex; }
-  .sani-project-heading { padding-block: .35rem .9rem; }
   .sani-sidebar .sani-notes {
     position: sticky;
     z-index: 20;
