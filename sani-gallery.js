@@ -7,31 +7,61 @@ export function mount(signal) {
   const label = list.querySelector('.sani-selected-chapter');
   const compact = matchMedia('(max-width: 960px)');
   const links = [...list.querySelectorAll('a[href^="#"]')];
-  const panels = links.map(link => {
-    const caption = document.getElementById(link.hash.slice(1)).querySelector('.sani-caption');
-    const content = caption.cloneNode(true);
+  let currentLink;
+  let collapsed = false;
+  const notes = links.map(link => {
+    const chapter = document.getElementById(link.hash.slice(1));
+    const content = document.createElement('div');
     content.className = 'sani-note-clip';
-    content.querySelector('h2').removeAttribute('id');
+    content.append(chapter.querySelector('.sani-caption p').cloneNode(true));
 
     const panel = document.createElement('div');
     panel.className = 'sani-current-note';
-    panel.setAttribute('aria-hidden', 'true');
+    panel.id = 'sani-note-' + chapter.id;
     panel.append(content);
-    link.after(panel);
-    return panel;
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'sani-disclosure';
+    button.setAttribute('aria-controls', panel.id);
+    button.addEventListener('click', () => {
+      if (link !== currentLink) {
+        link.click();
+        return;
+      }
+      collapsed = !collapsed;
+      syncNotes();
+    }, { signal });
+    link.after(button, panel);
+    return { link, button, panel };
   });
 
-  function syncLabel() {
+  function syncNotes() {
     const active = nav.querySelector('[aria-current="location"]') || links[0];
-    if (label.textContent !== active.textContent) label.textContent = active.textContent;
+    if (active !== currentLink) {
+      currentLink = active;
+      collapsed = false;
+      label.textContent = active.textContent;
+    }
+    for (const { link, button, panel } of notes) {
+      const open = link === active && !collapsed && !compact.matches;
+      if (button.getAttribute('aria-expanded') === String(open)) continue;
+      button.setAttribute('aria-expanded', String(open));
+      button.setAttribute('aria-label', (open ? 'Close ' : 'Open ') + link.textContent + ' note');
+      panel.setAttribute('aria-hidden', String(!open));
+    }
   }
 
   function setListLayout() {
     list.open = !compact.matches;
+    syncNotes();
   }
   compact.addEventListener('change', setListLayout, { signal });
   list.addEventListener('click', event => {
-    if (compact.matches && event.target.closest('a[href^="#"]')) list.open = false;
+    if (!event.target.closest('a[href^="#"]') || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (compact.matches) list.open = false;
+    collapsed = false;
+    syncNotes();
   }, { signal });
   document.addEventListener('pointerdown', event => {
     if (compact.matches && list.open && !list.contains(event.target)) list.open = false;
@@ -44,13 +74,15 @@ export function mount(signal) {
   }, { signal });
 
   setListLayout();
-  syncLabel();
   reader.dataset.enhanced = '';
-  const observer = new MutationObserver(syncLabel);
+  const observer = new MutationObserver(syncNotes);
   observer.observe(nav, { subtree: true, attributes: true, attributeFilter: ['aria-current'] });
   signal.addEventListener('abort', () => {
     observer.disconnect();
-    panels.forEach(panel => panel.remove());
+    for (const { button, panel } of notes) {
+      button.remove();
+      panel.remove();
+    }
     delete reader.dataset.enhanced;
   }, { once: true });
 }
