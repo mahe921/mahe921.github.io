@@ -53,6 +53,24 @@
     margin-top: .25rem;
     pointer-events: auto;
   }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+      .client-card { --card-fade: 240ms ease-in-out; }
+      .client-card summary img { transition: opacity var(--card-fade); }
+      .client-card::details-content {
+        display: block;
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0;
+        /* Keep the closing face painted until its fade finishes. */
+        transition: opacity var(--card-fade), content-visibility var(--card-fade) allow-discrete;
+      }
+      .client-card[open]::details-content { opacity: 1; }
+      .client-card[open] .client-note { animation: none; }
+      .client-card:not([open]) .client-note a { pointer-events: none; }
+    }
+  }
 }
 @media (max-width: 360px) {
   .client-card summary { height: 12.5rem; }
