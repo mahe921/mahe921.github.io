@@ -689,6 +689,8 @@ async function buildConveyor(readPointer, readSweep) {
   let currentName = '';
   let hovered = -1;
   let pointerInside = false;
+  let tapRelease;
+  let touchPress = false;
   let pointerDirty = false;
   let hoverMoving = false;
   // Standard ease-in-out cubic, solved for its x coordinate rather than treated
@@ -726,6 +728,7 @@ async function buildConveyor(readPointer, readSweep) {
     canvas.style.cursor = index >= 0 ? 'pointer' : '';
   }
   function clearHover(immediate = false) {
+    clearTimeout(tapRelease);
     pointerInside = false;
     pointerDirty = false;
     setHovered(-1);
@@ -737,10 +740,6 @@ async function buildConveyor(readPointer, readSweep) {
     } else start();
   }
   function pickCoin() {
-    if (!pointerInside || !fineHover.matches || reducedMotion.matches) {
-      setHovered(-1);
-      return;
-    }
     raycaster.setFromCamera(pointer, camera);
     // The front wall hides the bottom of every seated coin.
     const visibleHit = hits => hits.find(hit => hit.point.y > .09);
@@ -928,7 +927,7 @@ async function buildConveyor(readPointer, readSweep) {
     last = now;
     if (!userPaused) elapsed += dt;
     pose(elapsed);
-    pickCoin();
+    if (pointerInside) pickCoin();
     stepHover(dt);
     pose(elapsed);
     render();
@@ -957,18 +956,41 @@ async function buildConveyor(readPointer, readSweep) {
     const label = motionButton.querySelector('[data-motion-label], [data-motion-text], .coin-motion-label, span');
     if (label) label.textContent = isStatic ? 'Motion off' : userPaused ? 'Play' : 'Pause';
   }
-  function trackPointer(event) {
-    if (event.pointerType === 'touch' || !fineHover.matches || reducedMotion.matches || contextLost) return;
+  function updatePointer(event) {
     const rect = canvas.getBoundingClientRect();
     pointer.set((event.clientX - rect.left) / rect.width * 2 - 1,
       -(event.clientY - rect.top) / rect.height * 2 + 1);
-    pointerInside = true;
     pointerDirty = true;
+  }
+  function trackPointer(event) {
+    if (event.pointerType === 'touch' || !fineHover.matches || reducedMotion.matches || contextLost) return;
+    clearTimeout(tapRelease);
+    updatePointer(event);
+    pointerInside = true;
     start();
   }
+  // Native click distinguishes a completed tap from a swipe. Pick once so
+  // the raised coin travels with the belt instead of selecting its neighbour.
+  canvas.addEventListener('pointerdown', event => {
+    touchPress = event.isPrimary && (event.pointerType === 'touch' || event.pointerType === 'pen');
+  }, { passive: true });
+  canvas.addEventListener('click', event => {
+    if (!touchPress) return;
+    touchPress = false;
+    if (reducedMotion.matches || contextLost || !sized) return;
+    clearTimeout(tapRelease);
+    pointerInside = false;
+    updatePointer(event);
+    pickCoin();
+    if (hovered >= 0) tapRelease = setTimeout(clearHover, 1400);
+    start();
+  });
   canvas.addEventListener('pointermove', trackPointer, { passive: true });
-  canvas.addEventListener('pointerleave', () => clearHover());
-  canvas.addEventListener('pointercancel', () => clearHover());
+  canvas.addEventListener('pointerleave', event => { if (event.pointerType !== 'touch') clearHover(); });
+  canvas.addEventListener('pointercancel', () => {
+    touchPress = false;
+    clearHover();
+  });
   window.addEventListener('blur', () => clearHover());
   window.addEventListener('scroll', () => clearHover(), { passive: true });
   fineHover.addEventListener('change', () => {
@@ -1035,7 +1057,7 @@ async function buildConveyor(readPointer, readSweep) {
     stage.dataset.rendered = 'true';
   }
   stage.dataset.direction = 'right-to-left';
-  stage.setAttribute('aria-label', 'An endless right-to-left metal coin conveyor featuring Figma, Framer, Shopify, Gemini, Photoshop, Illustrator, Blender and Webflow. Individual coins lift while the belt keeps moving. Hover a coin with your mouse to raise it.');
+  stage.setAttribute('aria-label', 'An endless right-to-left metal coin conveyor featuring Figma, Framer, Shopify, Gemini, Photoshop, Illustrator, Blender and Webflow. Tap or hover over a coin to raise it while the belt keeps moving.');
   if (activeSkill) activeSkill.removeAttribute('aria-live');
   sweep = reducedMotion.matches ? null : readSweep();
   pose(elapsed);

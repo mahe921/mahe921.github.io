@@ -24,7 +24,7 @@ stage.addEventListener('pointermove', event => {
 }, options);
 stage.addEventListener('pointerleave', () => { pendingPointer = null; }, options);
 try {
-  const { startConveyor } = await import('./skill-coins.js?v=26');
+  const { startConveyor } = await import('./skill-coins.js?v=27');
   setFinish = await startConveyor(() => pendingPointer, () => sweep);
   syncCoinFinish();
 } finally {
