@@ -5,7 +5,43 @@
   --sani-sticky-top: calc(var(--case-header-height) + var(--sani-edge));
   --sani-nav-height: 0px;
 }
-.project-page[data-project="sani-marketing"] { --muted: #60625c; }
+.project-page[data-project="sani-marketing"] {
+  --case-header-height: 52px;
+  --muted: #60625c;
+}
+@media (min-width: 481px) {
+  [data-project="sani-marketing"] .site-header { --badge-scale: .8; }
+}
+[data-project="sani-marketing"] .site-header-actions { gap: 2px; }
+/* The smaller visible frames sit inside full-size button targets. */
+[data-project="sani-marketing"] .site-header-actions :is(.theme-toggle, .sound-toggle--header, .menu-toggle) {
+  position: relative;
+  isolation: isolate;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+}
+[data-project="sani-marketing"] .site-header-actions :is(.theme-toggle, .sound-toggle--header, .menu-toggle)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 5px;
+  border: 2px solid var(--tool-frame);
+  border-radius: 8px;
+  background: var(--tool-face);
+  backdrop-filter: none;
+}
+[data-project="sani-marketing"] .menu-button-face {
+  inset: 7px;
+  width: auto;
+  height: auto;
+  background: transparent;
+}
+[data-project="sani-marketing"] .menu-open-icon { position: static; width: 17px; height: auto; }
+@media (hover: hover) {
+  [data-project="sani-marketing"] .site-header-actions :is(button, summary):hover { --tool-face: var(--tool-hover); }
+}
 [data-theme="dark"] .project-page[data-project="sani-marketing"] {
   --paper: #101110;
   --ink: #e9e9e5;
@@ -290,6 +326,8 @@ html:has(.sani-reader) { scroll-behavior: auto; }
 }
 
 @media (max-width: 420px) {
+  [data-project="sani-marketing"] .site-header .rating-slot,
+  [data-project="sani-marketing"] .site-header .rating-badge { height: 28px; }
   [data-project="sani-marketing"] .site-header--themed .rating-copy--compact { font-family: 'Stack Sans Headline', sans-serif; }
 }
 .sani-chapter {
