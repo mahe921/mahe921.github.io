@@ -5,6 +5,7 @@ const links = Array.from(document.querySelectorAll('.reel-strip a'));
 const controls = document.querySelector('.reel-arrows');
 const [previous, next] = controls.querySelectorAll('button');
 const position = document.querySelector('#reel-position');
+const upcoming = document.querySelector('.reel-next');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const last = frames.length - 1;
 let current = -1;
@@ -20,6 +21,8 @@ function show(index) {
     else links[i].removeAttribute('aria-current');
   }
   position.textContent = (index + 1) + ' of ' + frames.length + ' projects';
+  upcoming.hidden = index === last;
+  upcoming.textContent = index < last ? 'Up next · ' + links[index + 1].textContent.trim() : '';
   previous.disabled = index === 0;
   next.disabled = index === last;
 }
@@ -65,14 +68,16 @@ links.forEach((link, index) => link.addEventListener('click', event => {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   go(index);
-  viewport.focus({ preventScroll: true });
 }));
 previous.addEventListener('click', () => go(current - 1));
 next.addEventListener('click', () => go(current + 1));
-viewport.addEventListener('keydown', event => {
+sequence.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     event.preventDefault();
-    go(current + (event.key === 'ArrowRight' ? 1 : -1));
+    const focused = links.indexOf(event.target);
+    const target = (focused >= 0 ? focused : current) + (event.key === 'ArrowRight' ? 1 : -1);
+    if (focused >= 0) links[target]?.focus({ preventScroll: true });
+    go(target);
   }
 });
 
