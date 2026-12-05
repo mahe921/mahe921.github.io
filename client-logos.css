@@ -38,7 +38,7 @@
   .client-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 600px), (pointer: coarse) {
-  .client-card summary { height: 11rem; }
+  .client-card summary { height: 10rem; }
   .client-card[open] summary img { opacity: 0; }
   .client-note {
     padding: .75rem;
@@ -73,5 +73,5 @@
   }
 }
 @media (max-width: 360px) {
-  .client-card summary { height: 12.5rem; }
+  .client-card summary { height: 11.5rem; }
 }
