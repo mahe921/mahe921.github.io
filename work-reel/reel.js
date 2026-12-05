@@ -1,3 +1,4 @@
+const sequence = document.querySelector('.reel-sequence');
 const viewport = document.querySelector('.reel-viewport');
 const frames = Array.from(viewport.children);
 const links = Array.from(document.querySelectorAll('.reel-strip a'));
@@ -5,43 +6,82 @@ const controls = document.querySelector('.reel-arrows');
 const [previous, next] = controls.querySelectorAll('button');
 const position = document.querySelector('#reel-position');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const last = frames.length - 1;
 let current = -1;
+let paintedX = 0;
+let frame = 0;
 
-function sync() {
-  const index = Math.max(0, Math.min(frames.length - 1, Math.round(viewport.scrollLeft / viewport.clientWidth)));
+function show(index) {
   if (index === current) return;
   current = index;
-  links.forEach((link, i) => {
-    if (i === index) link.setAttribute('aria-current', 'true');
-    else link.removeAttribute('aria-current');
-  });
+  for (let i = 0; i < frames.length; i++) {
+    frames[i].inert = i !== index;
+    if (i === index) links[i].setAttribute('aria-current', 'true');
+    else links[i].removeAttribute('aria-current');
+  }
   position.textContent = (index + 1) + ' of ' + frames.length + ' projects';
   previous.disabled = index === 0;
-  next.disabled = index === frames.length - 1;
+  next.disabled = index === last;
+}
+
+function travel() {
+  return sequence.offsetHeight - viewport.clientHeight;
+}
+
+function paint() {
+  frame = 0;
+  const progress = Math.min(last, Math.max(0, -sequence.getBoundingClientRect().top * last / travel()));
+  const index = Math.round(progress);
+  const x = (reducedMotion.matches ? index : progress) * viewport.clientWidth;
+  viewport.scrollLeft = x;
+  paintedX = viewport.scrollLeft;
+  show(index);
+}
+
+function requestPaint() {
+  if (!frame) frame = requestAnimationFrame(paint);
+}
+
+function seek(progress, behavior) {
+  const top = window.scrollY + sequence.getBoundingClientRect().top + travel() * progress / last;
+  window.scrollTo({ top, behavior });
 }
 
 function go(index) {
-  if (!frames[index]) return;
-  viewport.scrollTo({ left: index * viewport.clientWidth, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
-  if (reducedMotion.matches) sync();
+  if (frames[index]) seek(index, reducedMotion.matches ? 'instant' : 'smooth');
 }
+
+// A native sideways swipe or trackpad gesture moves the document to the
+// corresponding frame, so the next vertical scroll continues from that point.
+viewport.addEventListener('scroll', () => {
+  if (frame || Math.abs(viewport.scrollLeft - paintedX) < 2) return;
+  paintedX = viewport.scrollLeft;
+  const progress = paintedX / viewport.clientWidth;
+  seek(reducedMotion.matches ? Math.round(progress) : progress, 'instant');
+  show(Math.min(last, Math.max(0, Math.round(progress))));
+}, { passive: true });
 
 links.forEach((link, index) => link.addEventListener('click', event => {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   go(index);
+  viewport.focus({ preventScroll: true });
 }));
 previous.addEventListener('click', () => go(current - 1));
 next.addEventListener('click', () => go(current + 1));
-viewport.addEventListener('scroll', sync, { passive: true });
-new ResizeObserver(sync).observe(viewport);
 viewport.addEventListener('keydown', event => {
-  if (event.target !== viewport) return;
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     event.preventDefault();
     go(current + (event.key === 'ArrowRight' ? 1 : -1));
   }
 });
+
+sequence.style.setProperty('--steps', last);
+sequence.classList.add('is-scroll-led');
 controls.hidden = false;
 viewport.classList.add('is-ready');
-sync();
+window.addEventListener('scroll', requestPaint, { passive: true });
+window.addEventListener('pageshow', requestPaint);
+reducedMotion.addEventListener('change', requestPaint);
+new ResizeObserver(requestPaint).observe(sequence);
+paint();

@@ -63,3 +63,43 @@
   .reel-strip img { aspect-ratio: 2.25; }
   .reel-strip a span { font-size: 12px; }
 }
+
+/* Use the document's vertical travel to carry one edge-to-edge frame at a time. */
+.reel-page .site-header { position: relative; }
+.reel-page main { max-width: none; padding-inline: 0; }
+.reel-heading, .reel-strip { margin-inline: var(--reel-gutter); }
+.reel-strip { margin-top: 24px; }
+.reel-sequence.is-scroll-led {
+  --step: 85vh;
+  --step: 85svh;
+  height: calc(100vh + var(--steps) * var(--step));
+  height: calc(100dvh + var(--steps) * var(--step));
+}
+.is-scroll-led .reel-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  background: #1c1b19;
+}
+.is-scroll-led .reel-viewport {
+  height: 100%;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  overflow-y: hidden;
+}
+.is-scroll-led .reel-case { height: 100%; }
+.is-scroll-led .reel-caption { bottom: max(84px, calc(env(safe-area-inset-bottom) + 76px)); }
+.is-scroll-led .reel-controls {
+  position: absolute;
+  inset: auto var(--reel-gutter) max(10px, env(safe-area-inset-bottom));
+  padding: 0;
+  color: #fff;
+  pointer-events: none;
+}
+.is-scroll-led .reel-arrows { pointer-events: auto; }
+.is-scroll-led .reel-arrows button { color: #fff; border: 1px solid #ffffff65; border-radius: 50%; }
+.is-scroll-led .reel-arrows button:focus-visible { outline-color: white; }
+.is-scroll-led .reel-arrows button + button { margin-left: 5px; }
+.scroll-hint { display: none; }
+.is-scroll-led .scroll-hint { display: inline; }
