@@ -8,6 +8,7 @@ export function mount(signal) {
   const gallery = reader.querySelector('.sani-gallery');
   const compact = matchMedia('(max-width: 820px)');
   const menu = navigation.querySelector('.sani-chapter-menu');
+  const currentLabel = menu.querySelector('.sani-current-chapter');
   const initialMenuState = menu.open;
   const notes = new Map();
 
@@ -19,7 +20,10 @@ export function mount(signal) {
   }
 
   function syncNote() {
-    const current = navigation.querySelector('a[aria-current="location"]')?.hash || '#context';
+    const link = navigation.querySelector('a[aria-current="location"]') || menu.querySelector('.sani-index-link');
+    const current = link.hash;
+    const label = link.querySelector('.sani-index-label').textContent;
+    if (currentLabel.textContent !== label) currentLabel.textContent = label;
     for (const [hash, note] of notes) note.classList.toggle('is-current', hash === current);
   }
 
@@ -44,7 +48,10 @@ export function mount(signal) {
   compact.addEventListener('change', setMenuLayout, { signal });
 
   menu.addEventListener('click', event => {
-    if (compact.matches && event.target.closest('a[href^="#"]')) menu.open = false;
+    if (compact.matches && event.target.closest('a[href^="#"]')) {
+      menu.open = false;
+      measureSidebar();
+    }
   }, { signal });
   document.addEventListener('pointerdown', event => {
     if (compact.matches && menu.open && !menu.contains(event.target)) menu.open = false;
