@@ -9,6 +9,7 @@ const galleries = {
 };
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const slideInterval = 1500;
 const records = new Map();
 let pointer = null;
 let scrollFrame = 0;
@@ -31,7 +32,7 @@ function cycle(record, token) {
     record.index = (record.index + 1) % record.images.length;
     record.images[record.index].classList.add('is-current');
     cycle(record, token);
-  }, 1500);
+  }, slideInterval);
 }
 
 function load(record) {
@@ -51,20 +52,24 @@ function load(record) {
   return record.ready;
 }
 
-async function show(record) {
+function show(record, holdCover = false) {
   if (active === record) return;
   hide();
   if (!record) return;
   active = record;
   const token = generation;
-  await load(record);
-  // A slow image must never reopen a preview after leaving or switching stories.
-  if (token !== generation || active !== record || !record.images.length) return;
-  record.images.forEach(image => image.classList.remove('is-current'));
-  record.index = 0;
-  record.images[0].classList.add('is-current');
-  record.story.classList.add('has-story-hover');
-  cycle(record, token);
+  const ready = load(record);
+  async function reveal() {
+    await ready;
+    if (token !== generation || !record.images.length) return;
+    record.images.forEach(image => image.classList.remove('is-current'));
+    record.index = 0;
+    record.images[0].classList.add('is-current');
+    record.story.classList.add('has-story-hover');
+    cycle(record, token);
+  }
+  if (holdCover) timer = setTimeout(reveal, slideInterval);
+  else reveal();
 }
 
 for (const [slug, sources] of Object.entries(galleries)) {
@@ -104,9 +109,13 @@ document.addEventListener('pointerout', event => { if (finePointer.matches && !e
 // Scrolling moves the stories beneath a stationary pointer. Keep the current
 // slideshow running until a different row actually reaches that position.
 window.addEventListener('scroll', () => {
-  if (!pointer || scrollFrame) return;
+  if ((!pointer && !observer) || scrollFrame) return;
   scrollFrame = requestAnimationFrame(() => {
     scrollFrame = 0;
+    if (observer) {
+      selectMobileCover();
+      return;
+    }
     const hit = document.elementFromPoint(pointer.x, pointer.y);
     show(records.get(hit?.closest('.story')) || null);
   });
@@ -117,6 +126,24 @@ document.addEventListener('keydown', event => {
 });
 
 let observer;
+function selectMobileCover() {
+  const middle = document.documentElement.clientHeight / 2;
+  let best = null;
+  for (const record of records.values()) {
+    const { top, bottom } = record.cover.getBoundingClientRect();
+    if (top <= middle && bottom >= middle) {
+      best = record;
+      break;
+    }
+  }
+  // Once reached, keep this project playing while its cover is still visible.
+  if (!best && active?.story.classList.contains('has-story-hover')) {
+    const { top, bottom } = active.cover.getBoundingClientRect();
+    if (bottom > 0 && top < middle * 2) best = active;
+  }
+  show(best, true);
+}
+
 function stopWatching() {
   observer?.disconnect();
   observer = null;
@@ -126,23 +153,9 @@ function stopWatching() {
 function watchVisibleCovers() {
   stopWatching();
   if (finePointer.matches || reducedMotion.matches || document.hidden) return;
-  observer = new IntersectionObserver((entries, source) => {
-    if (source !== observer) return;
-    const viewport = entries[0].rootBounds?.height ?? innerHeight;
-    let best = null, bestVisible = 0, bestDistance = Infinity;
-    for (const record of records.values()) {
-      const { top, bottom, height } = record.cover.getBoundingClientRect();
-      const visible = Math.min(bottom, viewport) - Math.max(top, 0);
-      if (!height || visible < .15 * Math.min(height, viewport)) continue;
-      const distance = Math.abs((top + bottom - viewport) / 2);
-      if (visible > bestVisible || (visible === bestVisible && distance < bestDistance)) {
-        best = record;
-        bestVisible = visible;
-        bestDistance = distance;
-      }
-    }
-    show(best);
-  }, { threshold: [0, .15, .25, .5, .75, 1] });
+  observer = new IntersectionObserver((_, source) => {
+    if (source === observer) selectMobileCover();
+  }, { threshold: [0, .5, 1] });
   for (const { cover } of records.values()) observer.observe(cover);
 }
 
