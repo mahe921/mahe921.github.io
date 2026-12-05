@@ -1,0 +1,70 @@
+.about-page {
+  --about-gutter: clamp(20px, 4vw, 72px);
+  background: var(--paper);
+  color: var(--ink);
+}
+.about-page main, .about-footer {
+  max-width: 1680px;
+  margin-inline: auto;
+  padding-inline: var(--about-gutter);
+}
+.about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 100px);
+  padding-block: clamp(42px, 6vw, 108px);
+}
+.about-label, .about-caption, .about-footer { font-size: 14px; }
+.about-label { color: var(--muted); }
+.about-intro h1 {
+  margin: 24px 0 28px;
+  font-size: clamp(58px, 6.6vw, 110px);
+  font-weight: 500;
+  line-height: .99;
+  letter-spacing: -.055em;
+}
+.about-intro h1 span { font-weight: 400; letter-spacing: -.035em; }
+.about-lead, .about-practice p {
+  max-width: 40ch;
+  font-size: clamp(21px, 1.8vw, 31px);
+  line-height: 1.35;
+  letter-spacing: -.035em;
+}
+.about-body {
+  max-width: 47ch;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.55;
+}
+.about-action, .about-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 44px;
+  margin-top: 25px;
+}
+.about-action { background: var(--ink); color: var(--paper); padding: 10px 18px; border-radius: 4px; }
+.about-feature { margin: 0; }
+.about-feature a { display: block; }
+.about-feature img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.about-caption, .about-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.about-caption { padding-top: 12px; }
+.about-caption span { color: var(--muted); }
+.about-caption b { margin-left: 6px; font-weight: 400; }
+.about-practice {
+  display: grid;
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
+  gap: 32px;
+  padding-block: clamp(40px, 6vw, 96px);
+  border-top: 1px solid var(--line);
+}
+.about-practice h2 { font-size: clamp(32px, 3.5vw, 58px); font-weight: 500; letter-spacing: -.045em; }
+.about-practice p + p { margin-top: 20px; }
+.about-more, .about-feature a:hover .about-caption span, .about-footer a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.about-footer { padding-block: 22px; border-top: 1px solid var(--line); }
+@media (max-width: 720px) {
+  .about-intro, .about-practice { grid-template-columns: 1fr; gap: 28px; }
+  .about-intro h1 { margin-block: 16px 22px; }
+}

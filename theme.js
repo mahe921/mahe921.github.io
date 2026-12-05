@@ -112,7 +112,7 @@
     const path = routePath(url.pathname);
     return url.origin === location.origin &&
       (url.pathname !== location.pathname || url.search !== location.search) &&
-      (path === '' || path === '/work' || isProjectRoute(path));
+      (path === '' || path === '/about' || path === '/work' || isProjectRoute(path));
   }
 
   function beginDeparture(url) {
