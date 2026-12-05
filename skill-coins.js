@@ -722,7 +722,7 @@ async function buildConveyor(readPointer, readSweep) {
     });
     if (index >= 0) {
       stage.dataset.hoveredSkill = coins[index].userData.skill.name.toLowerCase();
-      if (pointerDirty) stage.dispatchEvent(new CustomEvent('portfolio:coin-hover', { bubbles: true, detail: { pan: pointer.x } }));
+      if (pointerInside && pointerDirty) stage.dispatchEvent(new CustomEvent('portfolio:coin-hover', { bubbles: true, detail: { pan: pointer.x } }));
     }
     else delete stage.dataset.hoveredSkill;
     canvas.style.cursor = index >= 0 ? 'pointer' : '';
@@ -982,7 +982,10 @@ async function buildConveyor(readPointer, readSweep) {
     pointerInside = false;
     updatePointer(event);
     pickCoin();
-    if (hovered >= 0) tapRelease = setTimeout(clearHover, 1400);
+    if (hovered >= 0) {
+      stage.dispatchEvent(new CustomEvent('portfolio:coin-tap', { bubbles: true, detail: { pan: pointer.x } }));
+      tapRelease = setTimeout(clearHover, 1400);
+    }
     start();
   });
   canvas.addEventListener('pointermove', trackPointer, { passive: true });

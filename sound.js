@@ -171,6 +171,11 @@ document.addEventListener('click', event => {
     if (!muted) activate('enable');
     return;
   }
+  // The canvas picks the tapped coin and requests its own cue.
+  if (event.target.id === 'skill-coins') {
+    unlock();
+    return;
+  }
   const control = controlFor(event.target);
   // A click on empty space can also resume sound after returning to this tab.
   if (!control) {
@@ -183,7 +188,18 @@ document.addEventListener('click', event => {
   if (!alreadyPlayed) activate(pressKind(control)); // Touch and keyboard activation.
 }, { capture: true });
 
-// The 3D scene emits only when the visitor moves onto a new coin.
+document.addEventListener('portfolio:coin-tap', event => {
+  if (muted || document.hidden) return;
+  const stage = event.target;
+  const skill = stage.dataset.hoveredSkill;
+  const ring = () => play('coin', event.detail.pan, { throttleHover: false });
+  if (context?.state === 'running') ring();
+  else unlock().then(ready => {
+    if (ready && stage.dataset.hoveredSkill === skill) ring();
+  });
+});
+
+// Desktop hover only rings when the pointer moves onto a new coin.
 document.addEventListener('portfolio:coin-hover', event => {
   if (muted || !finePointer.matches) return;
   const pan = event.detail?.pan || 0;
