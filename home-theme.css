@@ -81,7 +81,6 @@
   --stories-muted: var(--muted);
   --stories-rule: #55574f;
 }
-[data-theme="dark"] .story-index > i::before { background: currentColor; }
 [data-theme="dark"] .story-number { border-color: currentColor; }
 [data-theme="dark"] .story .story-result p { color: var(--muted); }
 [data-theme="dark"] .story-tags li { background: #30322d; color: #d8dacf; }

@@ -10,8 +10,6 @@
 .story-image img{position:absolute;left:-8.59375%;top:-39.39394%;width:131.769%;height:139.39394%;max-width:none;object-fit:cover;pointer-events:none}
 .story-details{padding:0;min-width:0}
 .story-index{display:flex;align-items:center;font-size:10.418px;line-height:10.418px;letter-spacing:-.1797px;height:14.635px;font-variant-numeric:tabular-nums}
-.story-index>i{display:block;position:relative;width:13.125px;height:1.01px;background:var(--stories-ink);margin-left:4.492px;font-style:normal}
-.story-index>i:before{content:'';position:absolute;left:0;top:-1.01px;width:3.029px;height:3.029px;background:#181715;border-radius:50%}
 .story-number{border:1.01px solid #080807;border-radius:2.423px;padding:1.1px 3.433px;white-space:nowrap}
 .story-details h3{margin-top:18.938px;font-size:24.026px;line-height:26.428px;letter-spacing:-.3604px;font-weight:400}
 .story-details h3 button{display:block;padding:0;background:none;text-align:left;font:inherit;letter-spacing:inherit;color:inherit}
