@@ -104,65 +104,62 @@
 .scroll-hint { display: none; }
 .is-scroll-led .scroll-hint { display: inline; }
 
-/* Keep the whole sequence within reach while the full-screen stage is pinned. */
+/* A single contact sheet sits directly on the cover. */
 .is-scroll-led .reel-strip {
   position: absolute;
   z-index: 2;
-  top: max(18px, env(safe-area-inset-top));
+  top: max(12px, env(safe-area-inset-top));
   right: max(var(--reel-gutter), env(safe-area-inset-right));
-  grid-template-columns: 70px;
-  gap: 4px;
+  grid-template-columns: repeat(6, 36px);
+  gap: 0;
   margin: 0;
-  padding: 5px;
-  background: rgb(20 20 19 / .86);
-  border: 1px solid #ffffff40;
-  border-radius: 7px;
 }
 .is-scroll-led .reel-strip a {
   position: relative;
-  display: flex;
-  align-items: stretch;
-  height: 44px;
-  padding: 2px;
-  border: 2px solid transparent;
-  border-radius: 4px;
-  color: #fff;
+  display: grid;
+  place-items: center;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
 }
-.is-scroll-led .reel-strip a[aria-current="true"] { border-color: #fff; }
-.is-scroll-led .reel-strip img { height: 100%; border-radius: 1px; }
+.is-scroll-led .reel-strip img {
+  width: 31px;
+  height: 19px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / .45), 0 1px 4px rgb(0 0 0 / .45);
+}
+.is-scroll-led .reel-strip a[aria-current="true"]::after {
+  content: "";
+  position: absolute;
+  top: calc(50% + 13px);
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 0 2px 1px rgb(0 0 0 / .6);
+}
 .is-scroll-led .reel-strip a span {
   position: absolute;
-  right: calc(100% + 12px);
-  top: 50%;
-  transform: translateY(-50%);
+  top: 100%;
   background: #191918;
   color: white;
   border-radius: 3px;
-  padding: 6px 10px;
-  font-size: 13px;
+  padding: 5px 8px;
+  font-size: 12px;
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
 }
-.is-scroll-led .reel-strip a:focus-visible { outline: 2px solid #ffc385; outline-offset: 0; }
+.is-scroll-led .reel-strip a:nth-last-child(-n+2) span { right: 0; }
+.is-scroll-led .reel-strip a:focus-visible { outline: 2px solid #ffc385; outline-offset: -1px; }
 .is-scroll-led .reel-strip a:focus-visible span { opacity: 1; }
 @media (hover: hover) {
   .is-scroll-led .reel-strip a:hover span { opacity: 1; }
+  .is-scroll-led .reel-strip a:hover img { outline: 1px solid #fff; }
+}
+@media (pointer: coarse) {
+  .is-scroll-led .reel-strip { grid-template-columns: repeat(6, 44px); }
+  .is-scroll-led .reel-strip a { height: 44px; }
 }
 .reel-next:not([hidden]) { display: block; font-size: 13px; margin-top: 2px; }
-@media (max-width: 680px), (max-height: 580px) {
-  .is-scroll-led .reel-strip {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    width: min(310px, calc(100% - 24px));
-    top: max(10px, env(safe-area-inset-top));
-    right: max(12px, env(safe-area-inset-right));
-    gap: 2px;
-  }
-  .is-scroll-led .reel-strip a span {
-    right: auto;
-    left: 0;
-    top: calc(100% + 8px);
-    transform: none;
-  }
-  .is-scroll-led .reel-strip a:nth-last-child(-n+3) span { left: auto; right: 0; }
-}
