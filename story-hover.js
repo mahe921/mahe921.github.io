@@ -31,7 +31,7 @@ function cycle(record, token) {
     record.index = (record.index + 1) % record.images.length;
     record.images[record.index].classList.add('is-current');
     cycle(record, token);
-  }, 2200);
+  }, 1500);
 }
 
 function load(record) {
