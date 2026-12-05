@@ -1,4 +1,4 @@
-// Inset project galleries: load on intent, animate only while a story is hovered.
+// One preview at a time: follow the mouse on desktop and the visible cover on touch screens.
 const galleries = {
   'das-trio': ['stories/das-trio-campaign.webp', 'stories/das-trio-logo-light.webp', 'stories/das-trio-brand-visual.webp'],
   invesmi: ['stories/invesmi-billboard.webp', 'stories/invesmi-logo-dark.webp', 'stories/invesmi-brand-visual.webp'],
@@ -78,7 +78,7 @@ for (const [slug, sources] of Object.entries(galleries)) {
   frame.className = 'story-hover-frame';
   preview.append(frame);
   cover.append(preview);
-  records.set(story, { story, sources, frame, images: [], index: 0 });
+  records.set(story, { story, cover, sources, frame, images: [], index: 0 });
 }
 
 function followPointer(event) {
@@ -99,7 +99,7 @@ document.addEventListener('pointermove', followPointer, { passive: true });
 document.addEventListener('wheel', event => {
   if (finePointer.matches && !document.hidden) pointer = { x: event.clientX, y: event.clientY };
 }, { passive: true });
-document.addEventListener('pointerout', event => { if (!event.relatedTarget) reset(); });
+document.addEventListener('pointerout', event => { if (finePointer.matches && !event.relatedTarget) reset(); });
 
 // Scrolling moves the stories beneath a stationary pointer. Keep the current
 // slideshow running until a different row actually reaches that position.
@@ -111,12 +111,46 @@ window.addEventListener('scroll', () => {
     show(records.get(hit?.closest('.story')) || null);
   });
 }, { passive: true });
-document.addEventListener('pointerdown', reset);
-window.addEventListener('blur', reset);
-window.addEventListener('pagehide', reset);
-document.addEventListener('visibilitychange', reset);
+document.addEventListener('pointerdown', () => { if (finePointer.matches) reset(); });
 document.addEventListener('keydown', event => {
-  if (!['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) reset();
+  if (finePointer.matches && !['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) reset();
 });
-finePointer.addEventListener('change', reset);
-reducedMotion.addEventListener('change', reset);
+
+let observer;
+function stopWatching() {
+  observer?.disconnect();
+  observer = null;
+  reset();
+}
+
+function watchVisibleCovers() {
+  stopWatching();
+  if (finePointer.matches || reducedMotion.matches || document.hidden) return;
+  observer = new IntersectionObserver((entries, source) => {
+    if (source !== observer) return;
+    const viewport = entries[0].rootBounds?.height ?? innerHeight;
+    let best = null, bestVisible = 0, bestDistance = Infinity;
+    for (const record of records.values()) {
+      const { top, bottom, height } = record.cover.getBoundingClientRect();
+      const visible = Math.min(bottom, viewport) - Math.max(top, 0);
+      if (!height || visible < .15 * Math.min(height, viewport)) continue;
+      const distance = Math.abs((top + bottom - viewport) / 2);
+      if (visible > bestVisible || (visible === bestVisible && distance < bestDistance)) {
+        best = record;
+        bestVisible = visible;
+        bestDistance = distance;
+      }
+    }
+    show(best);
+  }, { threshold: [0, .15, .25, .5, .75, 1] });
+  for (const { cover } of records.values()) observer.observe(cover);
+}
+
+window.addEventListener('blur', stopWatching);
+window.addEventListener('focus', watchVisibleCovers);
+window.addEventListener('pagehide', stopWatching);
+window.addEventListener('pageshow', watchVisibleCovers);
+document.addEventListener('visibilitychange', watchVisibleCovers);
+finePointer.addEventListener('change', watchVisibleCovers);
+reducedMotion.addEventListener('change', watchVisibleCovers);
+watchVisibleCovers();

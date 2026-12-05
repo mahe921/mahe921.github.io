@@ -94,10 +94,8 @@
   opacity: 0;
   transition: opacity 200ms var(--ease-out);
 }
-@media (hover: hover) and (pointer: fine) {
-  .has-story-hover .story-hover { opacity: 1; transform: translateY(0) scale(1); }
-  .has-story-hover .story-image::after { opacity: 1; }
-}
+.has-story-hover .story-hover { opacity: 1; transform: translateY(0) scale(1); }
+.has-story-hover .story-image::after { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .story-hover, .story-image::after,
   .story--brand .story-image .story-hover-image { transition: none; transform: none; }
