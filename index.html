@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="./client-logos.css?v=compact-cards">
   <link rel="stylesheet" href="./home-enquiry.css?v=5">
   <link rel="stylesheet" href="./partnership.css?v=2">
-  <link rel="stylesheet" href="./home-theme.css?v=2">
+  <link rel="stylesheet" href="./home-theme.css?v=3">
   <script type="module" src="./process-walkthrough.js"></script>
   <script type="module" src="./home-enquiry.js?v=6"></script>
   <script src="./client-logos.js" defer></script>
@@ -29,9 +29,9 @@
   <a class="skip" href="#work">Skip to selected work</a>
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
 <header class="site-header site-header--hero site-header--themed">
-  <div class="rating-slot"><div class="rating-badge" aria-label="4.8 stars — 10 plus reviews">
+  <div class="rating-slot"><a class="rating-badge" href="#reviews" aria-label="Client reviews, 4.8 out of 5 from 10 or more reviews">
     <div class="rating-face"><span class="rating-stars" aria-hidden="true"><img src="./assets/hero-figma/rating-stars.svg" alt="" width="84.0002" height="16"></span><span class="rating-copy" aria-hidden="true">4.8 Stars - 10+ Reviews</span><span class="rating-copy rating-copy--compact" aria-hidden="true">4.8 · 10+ reviews</span></div>
-  </div></div>
+  </a></div>
   <div class="site-header-actions">
   <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode" hidden>
     <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 14a8.7 8.7 0 0 1-10.5-10.4A8.7 8.7 0 1 0 20.4 14Z"/></svg>
@@ -122,6 +122,21 @@
           <summary><img src="./assets/client-logos/adscale.svg" width="135" height="25" loading="lazy" alt="AdScale Agency"><span aria-hidden="true">+</span></summary>
           <div class="client-note"><strong>AdScale Agency</strong><p>The agency’s horizontal signature.</p></div>
         </details>
+      </div>
+    </section>
+    <section class="home-reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="home-inner reviews-layout">
+        <div>
+          <h2 class="partnership-heading" id="reviews-title">Client <em>reviews</em></h2>
+          <a class="review-email" href="mailto:vermamahesh3002@gmail.com?subject=My%20project%20review">Email me your review <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="review-summary">
+          <p class="review-score">4.8 <span>out of 5</span></p>
+          <div class="review-count">
+            <img src="./assets/hero-figma/rating-stars.svg" alt="" width="105" height="20">
+            <p>Based on 10+ reviews</p>
+          </div>
+        </div>
       </div>
     </section>
     <section class="success-stories" id="work" aria-labelledby="work-title" data-figma-node="9497:18019">

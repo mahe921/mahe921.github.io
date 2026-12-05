@@ -101,3 +101,59 @@
   [data-theme="dark"] .service-start:hover, [data-theme="dark"] .service-choice summary:hover,
   [data-theme="dark"] .service-example:hover, [data-theme="dark"] .partnership-faq-list summary:hover { color: var(--home-highlight); }
 }
+
+.site-header--hero .rating-badge { display: block; }
+
+.home-reviews {
+  padding-block: clamp(3rem, 6vw, 6rem);
+  color: var(--ink);
+  background: var(--home-band);
+  scroll-margin-top: 4rem;
+}
+.reviews-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 2rem;
+}
+.review-email {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  margin-top: .65rem;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.review-summary {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 3rem);
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: clamp(1.5rem, 4vw, 4rem);
+}
+.review-score {
+  display: flex;
+  align-items: baseline;
+  gap: .45rem;
+  font-size: clamp(4rem, 7vw, 7rem);
+  line-height: 1;
+  letter-spacing: -.06em;
+}
+.review-score span, .review-count p {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+.review-count img { display: block; margin-bottom: .35rem; }
+@media (max-width: 760px) {
+  .reviews-layout { grid-template-columns: 1fr; gap: 1.25rem; }
+  .review-summary {
+    border-inline-start: 0;
+    border-top: 1px solid var(--line);
+    padding: 1.25rem 0 0;
+    flex-wrap: wrap;
+  }
+}
