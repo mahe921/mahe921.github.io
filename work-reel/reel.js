@@ -1,7 +1,12 @@
 const sequence = document.querySelector('.reel-sequence');
 const viewport = document.querySelector('.reel-viewport');
 const frames = Array.from(viewport.children);
-const links = Array.from(document.querySelectorAll('.reel-strip a'));
+const bottomStrip = document.querySelector('.reel-strip');
+const bottomLinks = Array.from(bottomStrip.querySelectorAll('a'));
+const compactStrip = bottomStrip.cloneNode(true);
+compactStrip.setAttribute('aria-label', 'Choose a project');
+document.querySelector('.reel-navigator').append(compactStrip);
+const links = Array.from(compactStrip.querySelectorAll('a'));
 const controls = document.querySelector('.reel-arrows');
 const [previous, next] = controls.querySelectorAll('button');
 const position = document.querySelector('#reel-position');
@@ -17,8 +22,10 @@ function show(index) {
   current = index;
   for (let i = 0; i < frames.length; i++) {
     frames[i].inert = i !== index;
-    if (i === index) links[i].setAttribute('aria-current', 'true');
-    else links[i].removeAttribute('aria-current');
+    for (const link of [links[i], bottomLinks[i]]) {
+      if (i === index) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
   }
   position.textContent = (index + 1) + ' / ' + frames.length;
   position.setAttribute('aria-label', 'Project ' + (index + 1) + ' of ' + frames.length);
@@ -65,11 +72,17 @@ viewport.addEventListener('scroll', () => {
   show(Math.min(last, Math.max(0, Math.round(progress))));
 }, { passive: true });
 
-links.forEach((link, index) => link.addEventListener('click', event => {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  go(index);
-}));
+for (const strip of [compactStrip, bottomStrip]) {
+  strip.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const index = frames.findIndex(frame => '#' + frame.id === link.hash);
+    if (index < 0) return;
+    event.preventDefault();
+    if (strip === bottomStrip) viewport.focus({ preventScroll: true });
+    go(index);
+  });
+}
 previous.addEventListener('click', () => go(current - 1));
 next.addEventListener('click', () => go(current + 1));
 sequence.addEventListener('keydown', event => {
