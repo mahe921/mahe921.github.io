@@ -20,8 +20,8 @@
   <link rel="stylesheet" href="./client-logos.css?v=compact-cards">
   <link rel="stylesheet" href="./home-enquiry.css?v=5">
   <link rel="stylesheet" href="./partnership.css?v=2">
-  <link rel="stylesheet" href="./home-theme.css?v=6">
-  <script type="module" src="./review-pager.js?v=2"></script>
+  <link rel="stylesheet" href="./home-theme.css?v=7">
+  <script type="module" src="./review-pager.js?v=3"></script>
   <script type="module" src="./process-walkthrough.js"></script>
   <script type="module" src="./home-enquiry.js?v=6"></script>
   <script src="./client-logos.js" defer></script>
@@ -128,30 +128,31 @@
     <section class="home-reviews" id="reviews" aria-labelledby="reviews-title">
       <div class="home-inner reviews-layout">
         <div class="review-intro">
-          <h2 class="partnership-heading" id="reviews-title">Client <em>reviews</em></h2>
+          <h2 class="partnership-heading" id="reviews-title">Notes from <em>clients</em></h2>
           <div class="review-rating">
             <img src="./assets/hero-figma/rating-stars.svg" alt="" width="84" height="16">
             <p><strong>4.8 out of 5</strong> · 10+ reviews</p>
           </div>
-          <a class="review-email" href="mailto:vermamahesh3002@gmail.com?subject=My%20project%20review">Email me your review <span aria-hidden="true">↗</span></a>
         </div>
         <div class="review-reader">
-          <div class="review-examples" id="review-examples" role="region" aria-label="Sample reviews" tabindex="0">
-            <figure>
-              <p class="review-label">Sample review</p>
-              <blockquote>“Seeing the logo on a shop sign and a tiny label helped me choose. I could picture both in our store.”</blockquote>
-              <figcaption>Mira Ellis</figcaption>
-            </figure>
-            <figure>
-              <p class="review-label">Sample review</p>
-              <blockquote>“I liked being able to try the booking page on my phone. We spotted a confusing step and fixed it together.”</blockquote>
-              <figcaption>Jonas Hale</figcaption>
-            </figure>
-            <figure>
-              <p class="review-label">Sample review</p>
-              <blockquote>“My first test was making a new event poster myself. I swapped the photo and date, and it still felt like ours.”</blockquote>
-              <figcaption>Leena Rowan</figcaption>
-            </figure>
+          <div class="review-deck">
+            <div class="review-examples" id="review-examples" role="region" aria-label="Sample reviews" tabindex="0">
+              <figure>
+                <p class="review-label">Sample review</p>
+                <blockquote><strong>“Seeing the logo on a shop sign and a tiny label helped me choose.</strong> <span>I could picture both in our store.”</span></blockquote>
+                <figcaption><span class="review-monogram" aria-hidden="true">ME</span>Mira Ellis</figcaption>
+              </figure>
+              <figure>
+                <p class="review-label">Sample review</p>
+                <blockquote><strong>“I liked being able to try the booking page on my phone.</strong> <span>We spotted a confusing step and fixed it together.”</span></blockquote>
+                <figcaption><span class="review-monogram" aria-hidden="true">JH</span>Jonas Hale</figcaption>
+              </figure>
+              <figure>
+                <p class="review-label">Sample review</p>
+                <blockquote><strong>“My first test was making a new event poster myself.</strong> <span>I swapped the photo and date, and it still felt like ours.”</span></blockquote>
+                <figcaption><span class="review-monogram" aria-hidden="true">LR</span>Leena Rowan</figcaption>
+              </figure>
+            </div>
           </div>
           <div class="review-pager" role="group" aria-label="Review navigation" hidden>
             <span class="review-position" role="status" aria-atomic="true"></span>
@@ -159,6 +160,7 @@
             <button type="button" aria-label="Next review" aria-controls="review-examples">→</button>
           </div>
         </div>
+        <a class="review-email" href="mailto:vermamahesh3002@gmail.com?subject=My%20project%20review">Email me your review <span aria-hidden="true">↗</span></a>
       </div>
     </section>
     <section class="success-stories" id="work" aria-labelledby="work-title" data-figma-node="9497:18019">

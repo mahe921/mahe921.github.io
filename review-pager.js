@@ -8,6 +8,7 @@ let selected = 0;
 
 function showPosition(index) {
   selected = index;
+  track.closest(".review-reader").dataset.review = String(index + 1);
   position.textContent = `Review ${index + 1} of ${reviews.length}`;
   previous.disabled = index === 0;
   next.disabled = index === reviews.length - 1;
