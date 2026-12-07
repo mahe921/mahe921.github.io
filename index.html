@@ -20,8 +20,8 @@
   <link rel="stylesheet" href="./client-logos.css?v=compact-cards">
   <link rel="stylesheet" href="./home-enquiry.css?v=5">
   <link rel="stylesheet" href="./partnership.css?v=2">
-  <link rel="stylesheet" href="./home-theme.css?v=5">
-  <script type="module" src="./review-pager.js"></script>
+  <link rel="stylesheet" href="./home-theme.css?v=6">
+  <script type="module" src="./review-pager.js?v=2"></script>
   <script type="module" src="./process-walkthrough.js"></script>
   <script type="module" src="./home-enquiry.js?v=6"></script>
   <script src="./client-logos.js" defer></script>
@@ -127,32 +127,38 @@
     </section>
     <section class="home-reviews" id="reviews" aria-labelledby="reviews-title">
       <div class="home-inner reviews-layout">
-        <div>
+        <div class="review-intro">
           <h2 class="partnership-heading" id="reviews-title">Client <em>reviews</em></h2>
+          <div class="review-rating">
+            <img src="./assets/hero-figma/rating-stars.svg" alt="" width="84" height="16">
+            <p><strong>4.8 out of 5</strong> · 10+ reviews</p>
+          </div>
           <a class="review-email" href="mailto:vermamahesh3002@gmail.com?subject=My%20project%20review">Email me your review <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="review-summary">
-          <p class="review-score">4.8 <span>out of 5</span></p>
-          <div class="review-count">
-            <img src="./assets/hero-figma/rating-stars.svg" alt="" width="105" height="20">
-            <p>Based on 10+ reviews</p>
+        <div class="review-reader">
+          <div class="review-examples" id="review-examples" role="region" aria-label="Sample reviews" tabindex="0">
+            <figure>
+              <p class="review-label">Sample review</p>
+              <blockquote>“Seeing the logo on a shop sign and a tiny label helped me choose. I could picture both in our store.”</blockquote>
+              <figcaption>Mira Ellis</figcaption>
+            </figure>
+            <figure>
+              <p class="review-label">Sample review</p>
+              <blockquote>“I liked being able to try the booking page on my phone. We spotted a confusing step and fixed it together.”</blockquote>
+              <figcaption>Jonas Hale</figcaption>
+            </figure>
+            <figure>
+              <p class="review-label">Sample review</p>
+              <blockquote>“My first test was making a new event poster myself. I swapped the photo and date, and it still felt like ours.”</blockquote>
+              <figcaption>Leena Rowan</figcaption>
+            </figure>
+          </div>
+          <div class="review-pager" role="group" aria-label="Review navigation" hidden>
+            <span class="review-position" role="status" aria-atomic="true"></span>
+            <button type="button" aria-label="Previous review" aria-controls="review-examples">←</button>
+            <button type="button" aria-label="Next review" aria-controls="review-examples">→</button>
           </div>
         </div>
-        <div class="review-examples" id="review-examples">
-          <figure>
-            <figcaption><span>Sample review</span>Mira Ellis</figcaption>
-            <blockquote>“Seeing the logo on a shop sign and a tiny label helped me choose. I could picture both in our store.”</blockquote>
-          </figure>
-          <figure>
-            <figcaption><span>Sample review</span>Jonas Hale</figcaption>
-            <blockquote>“I liked being able to try the booking page on my phone. We spotted a confusing step and fixed it together.”</blockquote>
-          </figure>
-          <figure>
-            <figcaption><span>Sample review</span>Leena Rowan</figcaption>
-            <blockquote>“My first test was making a new event poster myself. I swapped the photo and date, and it still felt like ours.”</blockquote>
-          </figure>
-        </div>
-        <div class="review-pager" role="group" aria-label="Choose a sample review"></div>
       </div>
     </section>
     <section class="success-stories" id="work" aria-labelledby="work-title" data-figma-node="9497:18019">
