@@ -148,8 +148,33 @@
   letter-spacing: normal;
 }
 .review-count img { display: block; margin-bottom: .35rem; }
+.review-examples {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+.review-examples figure {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.review-examples figcaption { font-size: 1rem; }
+.review-examples figcaption span {
+  display: block;
+  margin-bottom: .45rem;
+  color: var(--muted);
+  font-size: .8125rem;
+}
+.review-examples blockquote {
+  max-width: 34ch;
+  margin: .8rem 0 0;
+  font-size: clamp(1.125rem, 1.65vw, 1.5rem);
+  line-height: 1.4;
+}
 @media (max-width: 760px) {
   .reviews-layout { grid-template-columns: 1fr; gap: 1.25rem; }
+  .review-examples { grid-template-columns: 1fr; }
   .review-summary {
     border-inline-start: 0;
     border-top: 1px solid var(--line);
