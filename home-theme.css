@@ -105,9 +105,17 @@
 .site-header--hero .rating-badge { display: block; }
 
 .home-reviews {
+  --mat: #2e5146;
+  --mat-ink: #fff9e7;
+  --card: #fff6df;
+  --pen: #283b31;
+  --back: #dcc898;
+  --middle: #ebd9b4;
   padding-block: clamp(3rem, 6vw, 6rem);
-  color: var(--ink);
-  background: var(--home-band);
+  color: var(--mat-ink);
+  background-color: var(--mat);
+  background-image: radial-gradient(#f0ffe52b .75px, transparent .9px);
+  background-size: 14px 14px;
   scroll-margin-top: 4rem;
 }
 .reviews-layout { max-width: 80rem; }
@@ -120,24 +128,12 @@
   margin-bottom: clamp(1.4rem, 3vw, 2.8rem);
 }
 .review-intro h2 { font-size: clamp(2.8rem, 6.4vw, 6.4rem); }
-.review-rating { color: var(--muted); }
 .review-rating img { display: block; margin-bottom: .35rem; }
-.review-rating strong { color: var(--ink); font-weight: 500; }
+.review-rating strong { font-weight: 500; }
 .review-reader {
-  --mat: #2e5146;
-  --mat-ink: #fff9e7;
-  --card: #fff6df;
-  --pen: #283b31;
-  --back: #dcc898;
-  --middle: #ebd9b4;
   padding: clamp(2.75rem, 6.5vw, 6.25rem) clamp(1.25rem, 6vw, 5rem) clamp(1rem, 2.6vw, 2.2rem);
-  color: var(--mat-ink);
-  background-color: var(--mat);
-  background-image: radial-gradient(#f0ffe52b .75px, transparent .9px);
-  background-size: 14px 14px;
-  border-radius: 6px;
 }
-[data-theme="dark"] .review-reader {
+[data-theme="dark"] .home-reviews {
   --mat: #263e36;
   --card: #e9e2cb;
   --back: #9c967d;
@@ -246,7 +242,7 @@
 @media (hover: hover) {
   .review-pager button:hover:enabled { background: var(--mat-ink); color: var(--mat); }
 }
-.review-reader :focus-visible { outline: 2px solid var(--mat-ink); outline-offset: 3px; }
+.home-reviews :focus-visible { outline: 2px solid var(--mat-ink); outline-offset: 3px; }
 .review-email { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; margin-top: .45rem; text-decoration: underline; text-underline-offset: .25em; }
 @media (max-width: 600px) {
   .review-rating { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; font-size: .9rem; }
