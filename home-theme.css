@@ -172,9 +172,46 @@
   font-size: clamp(1.125rem, 1.65vw, 1.5rem);
   line-height: 1.4;
 }
+.review-pager { display: none; }
 @media (max-width: 760px) {
-  .reviews-layout { grid-template-columns: 1fr; gap: 1.25rem; }
-  .review-examples { grid-template-columns: 1fr; }
+  .reviews-layout { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .review-examples {
+    min-width: 0;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    grid-template-columns: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .review-examples::-webkit-scrollbar { display: none; }
+  .review-examples figure { scroll-snap-align: start; scroll-snap-stop: always; }
+  .review-pager:not(:empty) {
+    display: flex;
+    justify-self: start;
+    margin-top: -.75rem;
+  }
+  .review-pager button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .review-pager button::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border: 1px solid currentColor;
+    border-radius: 8px;
+  }
+  .review-pager button[aria-current="true"]::before { width: 22px; background: currentColor; }
+  .review-pager button:focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
   .review-summary {
     border-inline-start: 0;
     border-top: 1px solid var(--line);
