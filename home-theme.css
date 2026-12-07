@@ -130,8 +130,6 @@
   --pen: #283b31;
   --back: #dcc898;
   --middle: #ebd9b4;
-  --tilt: -3deg;
-  --counter-tilt: 2deg;
   padding: clamp(2.75rem, 6.5vw, 6.25rem) clamp(1.25rem, 6vw, 5rem) clamp(1rem, 2.6vw, 2.2rem);
   color: var(--mat-ink);
   background-color: var(--mat);
@@ -147,21 +145,6 @@
 }
 .review-deck, .review-pager { width: min(100%, 48rem); margin-inline: auto; }
 .review-deck { position: relative; isolation: isolate; }
-.review-deck::before, .review-deck::after {
-  content: '';
-  position: absolute;
-  inset: 0 1%;
-  z-index: -1;
-  border-radius: 4px;
-  pointer-events: none;
-}
-.review-deck::before { background: var(--back); transform: translateY(-4px) rotate(var(--tilt)); }
-.review-deck::after { background: var(--middle); transform: translateY(3px) rotate(var(--counter-tilt)); }
-.review-reader[data-review="2"] { --tilt: 2.8deg; --counter-tilt: -1.6deg; }
-.review-reader[data-review="3"] { --tilt: -2deg; --counter-tilt: 3deg; }
-@media (prefers-reduced-motion: no-preference) {
-  .review-deck::before, .review-deck::after { transition: transform 330ms ease-out; }
-}
 .review-examples {
   display: grid;
   grid-auto-flow: column;
@@ -184,6 +167,40 @@
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
+/* The sticky pile stays in place while native scroll snapping supplies the swipe. */
+.review-examples.is-stacked {
+  display: flex;
+  gap: 0;
+  margin: -4% -3%;
+  background: transparent;
+}
+.review-pile, .review-snap {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.review-pile {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  margin-right: -100%;
+  scroll-snap-align: none;
+  display: grid;
+  padding: 4% 3%;
+  isolation: isolate;
+}
+.review-pile figure {
+  scroll-snap-align: none;
+  grid-area: 1 / 1;
+  min-width: 0;
+  background: var(--card);
+  border-radius: 4px;
+  transform-origin: 50% 85%;
+}
+.review-pile figure:nth-child(2) { background: color-mix(in srgb, var(--card) 87%, var(--middle)); }
+.review-pile figure:nth-child(3) { background: color-mix(in srgb, var(--card) 78%, var(--back)); }
+.review-snap { pointer-events: none; }
 .review-label, .review-position { font: 500 .8125rem/1.5 'Geist Mono', monospace; }
 .review-label { align-self: start; border-bottom: 1px solid currentColor; }
 .review-examples blockquote { margin: clamp(1rem, 2vw, 1.65rem) 0; }
