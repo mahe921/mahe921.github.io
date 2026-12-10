@@ -110,6 +110,15 @@ export async function prepareWorkDocument(html, url, signal) {
     signal?.removeEventListener('abort', discard);
   }
   signal?.addEventListener('abort', discard, { once: true });
+  // Start fetching destination modules alongside the styles. Evaluation still
+  // happens in the router after the styles are ready and navigation is current.
+  const moduleHints = modules.map(src => {
+    const hint = document.createElement('link');
+    hint.rel = 'modulepreload';
+    hint.href = src;
+    document.head.append(hint);
+    return hint;
+  });
   try {
     // Place each new link directly into its final cascade position. Moving it at
     // commit would make WebKit detach the already loaded CSSStyleSheet for a frame.
@@ -140,5 +149,7 @@ export async function prepareWorkDocument(html, url, signal) {
   } catch (error) {
     discard();
     throw error;
+  } finally {
+    for (const hint of moduleHints) hint.remove();
   }
 }

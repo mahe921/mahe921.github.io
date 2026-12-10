@@ -28,9 +28,11 @@
 }
 .reel-viewport.is-ready { scrollbar-width: none; }
 .reel-viewport.is-ready::-webkit-scrollbar { display: none; }
+.reel-track { display: contents; }
 .reel-frame { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
 .reel-case { position: relative; display: block; isolation: isolate; height: clamp(360px, 55svh, 730px); color: #fff; }
-.reel-case > img { width: 100%; height: 100%; object-fit: cover; }
+.reel-case picture { display: block; height: 100%; }
+.reel-case img { width: 100%; height: 100%; object-fit: cover; }
 .reel-case::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(0deg, rgb(0 0 0 / .88), rgb(0 0 0 / .67) 16%, transparent 64%);
@@ -87,6 +89,27 @@
   scroll-snap-type: none;
   scroll-behavior: auto;
   overflow-y: hidden;
+}
+.touch-reel .reel-viewport {
+  display: block;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+}
+.touch-reel .reel-track {
+  display: flex;
+  height: 100%;
+  will-change: transform;
+}
+@keyframes reel-travel {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(calc(-100% * var(--steps)), 0, 0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .timeline-reel .reel-track {
+    animation: reel-travel auto linear both;
+    animation-timeline: scroll(root block);
+    animation-range: var(--scroll-start) var(--scroll-end);
+  }
 }
 .is-scroll-led .reel-case { height: 100%; }
 .is-scroll-led .reel-caption { bottom: max(84px, calc(env(safe-area-inset-bottom) + 76px)); }
