@@ -122,25 +122,33 @@
   max-width: 74rem;
   display: grid;
   grid-template-columns: minmax(13rem, .78fr) minmax(0, 1.55fr);
-  align-items: center;
-  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+  gap: clamp(2.5rem, 5vw, 5rem);
 }
 .review-intro h2 {
   max-width: 9ch;
   font-size: clamp(3.1rem, 5.4vw, 5.15rem);
 }
 .review-intro h2 em { display: block; }
-.review-rating { margin-top: clamp(1.5rem, 3vw, 2.6rem); }
-.review-rating img { display: block; margin-bottom: .45rem; }
+.review-intro { padding-top: .5rem; }
+.review-rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .65rem;
+  margin-top: clamp(1.1rem, 2vw, 1.65rem);
+}
+.review-rating p { margin: 0; }
+.review-rating img { display: block; }
 .review-rating strong { font-weight: 500; }
-.review-reader { min-width: 0; padding: 1rem .8rem 0; }
+.review-reader { min-width: 0; }
 [data-theme="dark"] .home-reviews {
   --mat: #263e36;
   --card: #e9e2cb;
   --back: #9c967d;
   --middle: #c5bea4;
 }
-.review-deck, .review-pager { width: min(100%, 48rem); margin-inline: auto; }
+.review-deck, .review-footer { width: min(100%, 48rem); margin-inline: auto; }
 .review-deck { position: relative; isolation: isolate; }
 .review-examples {
   display: grid;
@@ -160,7 +168,7 @@
   display: flex;
   flex-direction: column;
   margin: 0;
-  padding: clamp(1.25rem, 3.2vw, 3rem);
+  padding: clamp(1.25rem, 3vw, 2.75rem);
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
@@ -234,14 +242,22 @@
   opacity: .5;
 }
 .review-examples blockquote {
-  margin: clamp(1.3rem, 2.8vw, 2.3rem) 0 .25rem;
+  margin: clamp(1rem, 2vw, 1.75rem) 0 0;
   max-width: 32ch;
   font: 400 clamp(1.55rem, 2.6vw, 2.6rem)/1.22 Georgia, serif;
   letter-spacing: -.035em;
   text-wrap: pretty;
 }
-.review-pager:not([hidden]) { display: flex; align-items: center; gap: .4rem; margin-top: 1.4rem; }
-.review-position { margin-right: auto; font-variant-numeric: tabular-nums; }
+.review-footer {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  grid-template-areas: "email position arrows";
+  align-items: center;
+  gap: 0 .8rem;
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+}
+.review-pager:not([hidden]) { display: flex; align-items: center; gap: .375rem; grid-area: arrows; }
+.review-position { grid-area: position; font-variant-numeric: tabular-nums; }
 .review-pager button {
   width: 44px; height: 44px;
   border: 1px solid currentColor; border-radius: 50%;
@@ -253,13 +269,33 @@
   .review-pager button:hover:enabled { background: var(--mat-ink); color: var(--mat); }
 }
 .home-reviews :focus-visible { outline: 2px solid var(--mat-ink); outline-offset: 3px; }
-.review-email { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; margin-top: .6rem; text-decoration: underline; text-underline-offset: .25em; }
+.review-email {
+  grid-area: email;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
 @media (max-width: 760px) {
-  .reviews-layout { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
-  .review-intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem .75rem; }
-  .review-intro h2 { flex-basis: 100%; max-width: none; font-size: clamp(2.6rem, 9vw, 3.4rem); }
+  .home-reviews { padding-block: clamp(2rem, 6vw, 3rem); }
+  .reviews-layout {
+    width: min(35rem, calc(100% - 2 * clamp(1.25rem, 5vw, 2rem)));
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.75rem, 5vw, 2.25rem);
+  }
+  .review-intro { padding: 0; }
+  .review-intro h2 { max-width: none; font-size: clamp(2.4rem, 9vw, 3.4rem); }
   .review-intro h2 em { display: inline; }
-  .review-rating { margin-top: .45rem; font-size: .875rem; }
-  .review-email { margin-top: .45rem; font-size: .875rem; }
-  .review-reader { padding: .6rem .45rem 0; }
+  .review-rating { margin-top: .8rem; font-size: .875rem; }
+  .review-email { font-size: .875rem; }
+}
+@media (max-width: 440px) {
+  .review-footer {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "position arrows" "email arrows";
+  }
+  .review-email { min-height: 36px; }
 }
