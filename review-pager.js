@@ -2,7 +2,7 @@ const track = document.getElementById('review-examples');
 const pager = document.querySelector('.review-pager');
 const reviews = Array.from(track.children);
 const [previous, next] = pager.querySelectorAll('button');
-const position = pager.querySelector('.review-position');
+const position = document.querySelector('.review-position');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 const pile = document.createElement('div');
