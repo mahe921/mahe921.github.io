@@ -143,7 +143,7 @@
 .review-rating strong { font-weight: 500; }
 .review-reader { min-width: 0; }
 [data-theme="dark"] .home-reviews {
-  --mat: #263e36;
+  --mat: #20342d;
   --card: #e9e2cb;
   --back: #9c967d;
   --middle: #c5bea4;
